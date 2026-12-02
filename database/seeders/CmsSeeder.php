@@ -20,7 +20,7 @@ class CmsSeeder extends Seeder
             ['key' => 'tagline', 'value' => 'Bersama dalam Iman, Bertumbuh dalam Pelayanan dan Persaudaraan Kristiani', 'group' => 'hero'],
             ['key' => 'hero_badge', 'value' => 'Kuasi Paroki Pasir Putih · Keuskupan Padang', 'group' => 'hero'],
             ['key' => 'hero_title', 'value' => 'Gereja Katolik Kristus Raja Semesta Alam Pasir Putih', 'group' => 'hero'],
-            ['key' => 'hero_subtitle', 'value' => 'Portal informasi umat, jadwal pelayanan ekaristi, warta kegiatan, dan arsip pastoral Lingkungan St. Filipus Rasul — Kuasi Paroki Kristus Raja Semesta Alam Pasir Putih.', 'group' => 'hero'],
+            ['key' => 'hero_subtitle', 'value' => 'Portal informasi umat, jadwal pelayanan ekaristi, galeri kegiatan, dan arsip pastoral Lingkungan St. Filipus Rasul — Kuasi Paroki Kristus Raja Semesta Alam Pasir Putih.', 'group' => 'hero'],
             ['key' => 'hero_image', 'value' => 'cms/gereja-tampak-depan.png', 'group' => 'hero'],
             ['key' => 'hero_cta_text', 'value' => 'Lihat Jadwal Misa', 'group' => 'hero'],
             ['key' => 'hero_cta_secondary_text', 'value' => 'Profil & Sejarah Gereja', 'group' => 'hero'],

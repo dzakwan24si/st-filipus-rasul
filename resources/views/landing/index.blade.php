@@ -30,68 +30,34 @@
     </div>
 
     <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-        <div class="grid items-end gap-10 lg:grid-cols-12">
-            <div class="space-y-6 lg:col-span-8">
-                <div class="hero-animate hero-delay-1 inline-block border-l-4 border-gold pl-3 text-xs font-bold uppercase tracking-widest text-gold-light">
-                    {{ $settings['hero_badge'] ?? 'Kuasi Paroki Pasir Putih · Keuskupan Padang' }}
-                </div>
-
-                <h1 class="hero-animate hero-delay-2 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-                    {{ $settings['hero_title'] ?? 'Gereja Katolik Kristus Raja Semesta Alam Pasir Putih' }}
-                </h1>
-
-                <p class="hero-animate hero-delay-3 max-w-2xl text-base leading-relaxed text-[#EFEAE0] sm:text-lg">
-                    {{ $settings['hero_subtitle'] ?? 'Portal informasi umat, jadwal pelayanan ekaristi, warta kegiatan, dan arsip pastoral Lingkungan St. Filipus Rasul.' }}
-                </p>
-
-                <div class="hero-animate hero-delay-4 flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                        href="#jadwal"
-                        class="group inline-flex items-center gap-2 rounded-lg bg-crimson px-6 py-3.5 text-sm font-bold text-white shadow-md transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-lg"
-                    >
-                        <span>{{ $settings['hero_cta_text'] ?? 'Lihat Jadwal Misa' }}</span>
-                        <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-                    </a>
-                    <a
-                        href="#profil"
-                        class="inline-flex items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/20"
-                    >
-                        <span>{{ $settings['hero_cta_secondary_text'] ?? 'Profil & Sejarah Gereja' }}</span>
-                    </a>
-                </div>
+        <div class="max-w-3xl space-y-6">
+            <div class="hero-animate hero-delay-1 inline-block border-l-4 border-gold pl-3 text-xs font-bold uppercase tracking-widest text-gold-light">
+                {{ $settings['hero_badge'] ?? 'Kuasi Paroki Pasir Putih · Keuskupan Padang' }}
             </div>
 
-            {{-- Live Jadwal Misa Highlight Card --}}
-            @if($highlightSchedule)
-                <div class="hero-animate hero-delay-5 rounded-xl border border-gold/45 bg-[#271C19]/95 p-6 shadow-xl transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-gold lg:col-span-4">
-                    <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-light">
-                            <span class="relative flex h-2.5 w-2.5">
-                                <span class="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-gold-light"></span>
-                                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold-light"></span>
-                            </span>
-                            <span>{{ $isSunday ? 'Perayaan Hari Ini (Minggu)' : 'Jadwal Misa Harian' }}</span>
-                        </span>
-                        <span class="text-xs font-medium text-[#D7CEC0]">WIB</span>
-                    </div>
-                    <div class="mt-4 space-y-2">
-                        <h2 class="font-display text-2xl font-bold text-white">
-                            {{ $highlightSchedule->title }}
-                        </h2>
-                        <p class="text-lg font-bold text-gold-light">
-                            {{ $highlightSchedule->day_text }} · {{ $highlightSchedule->time_text }}
-                        </p>
-                        @if($highlightSchedule->location)
-                            <p class="text-sm text-[#D7CEC0]">
-                                {{ $highlightSchedule->location }}
-                            </p>
-                        @endif
-                    </div>
-                    <div class="mt-5 border-t border-white/15 pt-3 text-xs text-[#D7CEC0]">
-                        {{ $settings['contact_address'] ?? 'Jl. Dagang, RT.01/RW.01, Tanah Merah, Siak Hulu' }}
-                    </div>
-                </div>
-            @endif
+            <h1 class="hero-animate hero-delay-2 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                {{ $settings['hero_title'] ?? 'Gereja Katolik Kristus Raja Semesta Alam Pasir Putih' }}
+            </h1>
+
+            <p class="hero-animate hero-delay-3 max-w-2xl text-base leading-relaxed text-[#EFEAE0] sm:text-lg">
+                {{ $settings['hero_subtitle'] ?? 'Portal informasi umat, jadwal pelayanan ekaristi, galeri kegiatan, dan arsip pastoral Lingkungan St. Filipus Rasul.' }}
+            </p>
+
+            <div class="hero-animate hero-delay-4 flex flex-wrap items-center gap-3 pt-2">
+                <a
+                    href="#jadwal"
+                    class="group inline-flex items-center gap-2 rounded-lg bg-crimson px-6 py-3.5 text-sm font-bold text-white shadow-md transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-lg"
+                >
+                    <span>{{ $settings['hero_cta_text'] ?? 'Lihat Jadwal Misa' }}</span>
+                    <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                </a>
+                <a
+                    href="#profil"
+                    class="inline-flex items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+                >
+                    <span>{{ $settings['hero_cta_secondary_text'] ?? 'Profil & Sejarah Gereja' }}</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>

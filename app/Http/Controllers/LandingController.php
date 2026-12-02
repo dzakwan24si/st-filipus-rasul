@@ -7,7 +7,6 @@ use App\Models\KartuKeluarga;
 use App\Models\MassSchedule;
 use App\Models\SiteSetting;
 use App\Models\Umat;
-use Carbon\Carbon;
 
 class LandingController extends Controller
 {
@@ -27,15 +26,6 @@ class LandingController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $now = Carbon::now('Asia/Jakarta');
-        $isSunday = $now->isSunday();
-
-        $highlightSchedule = $isSunday
-            ? $schedules->firstWhere('category', 'misa_mingguan')
-            : $schedules->firstWhere('category', 'misa_harian');
-
-        $highlightSchedule ??= $schedules->first();
-
         $stats = [
             'total_kk' => KartuKeluarga::count(),
             'total_umat' => Umat::count(),
@@ -47,8 +37,6 @@ class LandingController extends Controller
         return view('landing.index', [
             'settings' => $settings,
             'schedules' => $schedules,
-            'highlightSchedule' => $highlightSchedule,
-            'isSunday' => $isSunday,
             'galleryItems' => $galleryItems,
             'stats' => $stats,
         ]);

@@ -39,6 +39,8 @@ class ParishAppTest extends TestCase
         $response->assertSee('72 KK');
         $response->assertDontSee('Pastor & Pengurus Lingkungan');
         $response->assertDontSee('Warta & Pengumuman Lingkungan');
+        $response->assertDontSee('Jadwal Misa Harian');
+        $response->assertDontSee('Perayaan Hari Ini (Minggu)');
     }
 
     public function test_unauthenticated_admin_redirects_to_login_and_login_works(): void
