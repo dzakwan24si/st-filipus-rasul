@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Laporan Kas Lingkungan St. Filipus Rasul</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 10px; color: #1f1b18; }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 10px; color: #1f1b18; }
         .header { text-align: center; border-bottom: 2px solid #7A1C24; padding-bottom: 10px; margin-bottom: 14px; }
         .header h1 { margin: 0; font-size: 14px; color: #7A1C24; text-transform: uppercase; }
         .header h2 { margin: 2px 0 0; font-size: 11px; font-weight: normal; }
@@ -27,10 +27,10 @@
 </head>
 <body>
     @php
-        $logoParokiPath = public_path('images/Logo Kuasi Paroki.png');
-        $logoLingkunganPath = public_path('images/Logo.png');
-        $logoParokiSrc = file_exists($logoParokiPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoParokiPath)) : null;
-        $logoLingkunganSrc = file_exists($logoLingkunganPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoLingkunganPath)) : null;
+        $logoParokiPath = public_path('images/logo-paroki-pdf.jpg');
+        $logoLingkunganPath = public_path('images/logo-lingkungan-pdf.jpg');
+        $logoParokiSrc = file_exists($logoParokiPath) ? 'data:image/jpeg;base64,' . base64_encode(file_get_contents($logoParokiPath)) : null;
+        $logoLingkunganSrc = file_exists($logoLingkunganPath) ? 'data:image/jpeg;base64,' . base64_encode(file_get_contents($logoLingkunganPath)) : null;
     @endphp
     <table style="width: 100%; border-bottom: 2px solid #7A1C24; padding-bottom: 10px; margin-bottom: 14px; border-collapse: collapse;">
         <tr>

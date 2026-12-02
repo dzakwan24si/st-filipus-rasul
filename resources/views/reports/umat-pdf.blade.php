@@ -4,27 +4,28 @@
     <meta charset="UTF-8">
     <title>Laporan Data Umat Lingkungan St. Filipus Rasul</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 9px; color: #1f1b18; }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 9px; color: #1f1b18; }
         .header { text-align: center; border-bottom: 2px solid #7A1C24; padding-bottom: 8px; margin-bottom: 10px; }
         .header h1 { margin: 0; font-size: 13px; color: #7A1C24; text-transform: uppercase; }
         .header h2 { margin: 2px 0 0; font-size: 11px; font-weight: normal; }
         .header p { margin: 2px 0 0; font-size: 9px; color: #555; }
         .summary { width: 100%; margin-bottom: 10px; border-collapse: collapse; }
         .summary td { border: 1px solid #d6cec0; padding: 4px 6px; background: #faf7f2; font-size: 9px; }
-        table.data { width: 100%; border-collapse: collapse; }
-        table.data th { background: #7A1C24; color: #fff; padding: 5px 4px; text-align: left; border: 1px solid #7A1C24; font-size: 8.5px; }
-        table.data td { padding: 4px; border: 1px solid #d6cec0; vertical-align: top; }
-        table.data tr:nth-child(even) td { background: #fdfbf7; }
+        table.data { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        table.data th { background: #7A1C24; color: #fff; padding: 4px 3px; text-align: left; border: 1px solid #7A1C24; font-size: 8px; }
+        table.data td { padding: 3px 4px; border: 1px solid #d6cec0; vertical-align: top; word-wrap: break-word; font-size: 8px; }
+        table.data tr.even td { background: #fdfbf7; }
+        .page-break { page-break-before: always; }
         .text-center { text-align: center; }
         .footer { margin-top: 10px; font-size: 8px; color: #666; text-align: right; }
     </style>
 </head>
 <body>
     @php
-        $logoParokiPath = public_path('images/Logo Kuasi Paroki.png');
-        $logoLingkunganPath = public_path('images/Logo.png');
-        $logoParokiSrc = file_exists($logoParokiPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoParokiPath)) : null;
-        $logoLingkunganSrc = file_exists($logoLingkunganPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoLingkunganPath)) : null;
+        $logoParokiPath = public_path('images/logo-paroki-pdf.jpg');
+        $logoLingkunganPath = public_path('images/logo-lingkungan-pdf.jpg');
+        $logoParokiSrc = file_exists($logoParokiPath) ? 'data:image/jpeg;base64,' . base64_encode(file_get_contents($logoParokiPath)) : null;
+        $logoLingkunganSrc = file_exists($logoLingkunganPath) ? 'data:image/jpeg;base64,' . base64_encode(file_get_contents($logoLingkunganPath)) : null;
     @endphp
     <table style="width: 100%; border-bottom: 2px solid #7A1C24; padding-bottom: 8px; margin-bottom: 10px; border-collapse: collapse;">
         <tr>
@@ -57,44 +58,46 @@
         </tr>
     </table>
 
-    <table class="data">
-        <thead>
-            <tr>
-                <th class="text-center" style="width: 24px;">No</th>
-                <th style="width: 115px;">Kepala Keluarga</th>
-                <th style="width: 65px;">No. BIDUK</th>
-                <th style="width: 125px;">Nama Umat</th>
-                <th style="width: 45px;">Hub.</th>
-                <th class="text-center" style="width: 22px;">L/P</th>
-                <th style="width: 75px;">Tempat Lahir</th>
-                <th style="width: 56px;">Tgl. Lahir</th>
-                <th style="width: 40px;">Usia</th>
-                <th style="width: 45px;">Baptis</th>
-                <th class="text-center" style="width: 35px;">Krisma</th>
-                <th>Keterangan</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($umats as $i => $umat)
+    @foreach($umats->chunk(26) as $chunkIndex => $chunk)
+        <table class="data {{ $chunkIndex > 0 ? 'page-break' : '' }}">
+            <thead>
                 <tr>
-                    <td class="text-center">{{ $i + 1 }}</td>
-                    <td>{{ $umat->kartuKeluarga?->nama_kepala_keluarga ?? '-' }}</td>
-                    <td>{{ $umat->kartuKeluarga?->nomor_kk_biduk ?? '-' }}</td>
-                    <td><strong>{{ $umat->nama }}</strong></td>
-                    <td>{{ $umat->hubungan_keluarga ?? '-' }}</td>
-                    <td class="text-center">{{ $umat->jenis_kelamin }}</td>
-                    <td>{{ $umat->tempat_lahir ?? '-' }}</td>
-                    <td>{{ $umat->tanggal_lahir?->format('d/m/Y') ?? '-' }}</td>
-                    <td>{{ ucfirst((string) $umat->kategori_usia) }}</td>
-                    <td>{{ $umat->status_baptis === 'katolik' ? 'Katolik' : 'Belum' }}</td>
-                    <td class="text-center">{{ $umat->sudah_krisma ? 'Ya' : '-' }}</td>
-                    <td>
-                        {{ $umat->is_domisili_luar_kota ? 'Luar Kota: ' . $umat->keterangan_luar_kota : ($umat->keterangan ?? '-') }}
-                    </td>
+                    <th class="text-center" style="width: 3%;">No</th>
+                    <th style="width: 14%;">Kepala Keluarga</th>
+                    <th style="width: 8%;">No. BIDUK</th>
+                    <th style="width: 16%;">Nama Umat</th>
+                    <th style="width: 6%;">Hub.</th>
+                    <th class="text-center" style="width: 3%;">L/P</th>
+                    <th style="width: 10%;">Tempat Lahir</th>
+                    <th style="width: 7%;">Tgl. Lahir</th>
+                    <th style="width: 6%;">Usia</th>
+                    <th style="width: 6%;">Baptis</th>
+                    <th class="text-center" style="width: 5%;">Krisma</th>
+                    <th style="width: 16%;">Keterangan</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach($chunk as $i => $umat)
+                    <tr class="{{ $loop->even ? 'even' : '' }}">
+                        <td class="text-center">{{ $i + 1 }}</td>
+                        <td>{{ $umat->kartuKeluarga?->nama_kepala_keluarga ?? '-' }}</td>
+                        <td>{{ $umat->kartuKeluarga?->nomor_kk_biduk ?? '-' }}</td>
+                        <td><strong>{{ $umat->nama }}</strong></td>
+                        <td>{{ $umat->hubungan_keluarga ?? '-' }}</td>
+                        <td class="text-center">{{ $umat->jenis_kelamin }}</td>
+                        <td>{{ $umat->tempat_lahir ?? '-' }}</td>
+                        <td>{{ $umat->tanggal_lahir?->format('d/m/Y') ?? '-' }}</td>
+                        <td>{{ ucfirst((string) $umat->kategori_usia) }}</td>
+                        <td>{{ $umat->status_baptis === 'katolik' ? 'Katolik' : 'Belum' }}</td>
+                        <td class="text-center">{{ $umat->sudah_krisma ? 'Ya' : '-' }}</td>
+                        <td>
+                            {{ $umat->is_domisili_luar_kota ? 'Luar Kota: ' . $umat->keterangan_luar_kota : ($umat->keterangan ?? '-') }}
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endforeach
 
     <div class="footer">
         Dokumen Administrasi Lingkungan St. Filipus Rasul — Kuasi Paroki Kristus Raja Semesta Alam Pasir Putih

@@ -33,6 +33,11 @@ class ReportController extends Controller
             'luar_kota' => $umats->where('is_domisili_luar_kota', true)->count(),
         ];
 
+        $fontDir = (string) config('dompdf.options.font_dir', storage_path('fonts'));
+        if (! is_dir($fontDir)) {
+            @mkdir($fontDir, 0755, true);
+        }
+
         $pdf = Pdf::loadView('reports.umat-pdf', [
             'umats' => $umats,
             'summary' => $summary,
@@ -131,6 +136,11 @@ class ReportController extends Controller
         $totalMasuk = (int) $transactions->where('jenis', 'masuk')->sum('nominal');
         $totalKeluar = (int) $transactions->where('jenis', 'keluar')->sum('nominal');
         $saldo = $totalMasuk - $totalKeluar;
+
+        $fontDir = (string) config('dompdf.options.font_dir', storage_path('fonts'));
+        if (! is_dir($fontDir)) {
+            @mkdir($fontDir, 0755, true);
+        }
 
         $pdf = Pdf::loadView('reports.kas-pdf', [
             'transactions' => $transactions,
