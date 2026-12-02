@@ -306,83 +306,7 @@
     </div>
 </section>
 
-{{-- 5. WARTA & PENGUMUMAN --}}
-<section id="warta" class="py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div data-reveal class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-crimson">Kabar & Informasi</p>
-                <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
-                    Warta & Pengumuman Lingkungan
-                </h2>
-            </div>
-        </div>
-
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
-            @forelse($announcements as $item)
-                <article
-                    data-reveal
-                    data-reveal-delay="{{ $loop->index * 110 }}"
-                    class="group flex flex-col justify-between overflow-hidden rounded-xl border border-line bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-crimson/40 hover:shadow-lg"
-                >
-                    <div>
-                        @if($item->cover_image)
-                            <div class="overflow-hidden">
-                                <img
-                                    src="{{ \App\Support\MediaStorage::url($item->cover_image) }}"
-                                    alt="{{ $item->title }}"
-                                    width="600"
-                                    height="340"
-                                    loading="lazy"
-                                    class="h-48 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                                >
-                            </div>
-                        @else
-                            <div class="flex h-3 bg-crimson"></div>
-                        @endif
-
-                        <div class="p-6">
-                            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-muted">
-                                <span class="text-crimson">{{ $item->category }}</span>
-                                @if($item->published_at)
-                                    <time datetime="{{ $item->published_at->toDateString() }}">
-                                        {{ $item->published_at->translatedFormat('d M Y') }}
-                                    </time>
-                                @endif
-                            </div>
-
-                            <h3 class="mt-3 font-display text-2xl font-bold leading-snug text-ink">
-                                <a href="{{ route('landing.announcement', $item->slug) }}" class="transition-colors hover:text-crimson">
-                                    {{ $item->title }}
-                                </a>
-                            </h3>
-
-                            <p class="mt-3 text-sm leading-relaxed text-muted">
-                                {{ $item->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($item->content), 140) }}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="border-t border-line px-6 py-4">
-                        <a
-                            href="{{ route('landing.announcement', $item->slug) }}"
-                            class="inline-flex items-center gap-1.5 text-sm font-bold text-crimson hover:text-crimson-dark"
-                        >
-                            <span>Baca Selengkapnya</span>
-                            <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-                        </a>
-                    </div>
-                </article>
-            @empty
-                <div class="col-span-3 rounded-xl border border-line bg-white p-8 text-center text-muted">
-                    Belum ada warta atau pengumuman yang diterbitkan.
-                </div>
-            @endforelse
-        </div>
-    </div>
-</section>
-
-{{-- 6. GALERI KEGIATAN (INTERACTIVE CATEGORY FILTER & LIGHTBOX SLIDER) --}}
+{{-- 5. GALERI KEGIATAN (INTERACTIVE CATEGORY FILTER & LIGHTBOX SLIDER) --}}
 @if($galleryItems->isNotEmpty())
     <section
         id="galeri"
@@ -410,7 +334,7 @@
         @keydown.escape.window="activeIndex = null"
         @keydown.arrow-left.window="if (activeIndex !== null) prevPhoto()"
         @keydown.arrow-right.window="if (activeIndex !== null) nextPhoto()"
-        class="border-t border-line bg-surface py-16 sm:py-20"
+        class="py-16 sm:py-20"
     >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div data-reveal class="flex flex-col justify-between gap-5 md:flex-row md:items-end">

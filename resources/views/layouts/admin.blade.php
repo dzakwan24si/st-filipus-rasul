@@ -138,7 +138,6 @@
                             $cmsLinks = [
                                 ['route' => 'admin.cms.landing-page*', 'href' => route('admin.cms.landing-page'), 'label' => 'Konten & Foto Landing Page'],
                                 ['route' => 'admin.cms.jadwal.*', 'href' => route('admin.cms.jadwal.index'), 'label' => 'Jadwal Misa & Kegiatan'],
-                                ['route' => 'admin.cms.warta.*', 'href' => route('admin.cms.warta.index'), 'label' => 'Warta & Pengumuman'],
                                 ['route' => 'admin.cms.galeri.*', 'href' => route('admin.cms.galeri.index'), 'label' => 'Galeri Foto'],
                             ];
                         @endphp

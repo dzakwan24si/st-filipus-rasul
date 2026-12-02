@@ -70,7 +70,6 @@
                 <a href="{{ route('landing.index') }}#beranda" data-nav-section="beranda" class="nav-link-editorial transition-colors hover:text-crimson">Beranda</a>
                 <a href="{{ route('landing.index') }}#profil" data-nav-section="profil" class="nav-link-editorial transition-colors hover:text-crimson">Profil</a>
                 <a href="{{ route('landing.index') }}#jadwal" data-nav-section="jadwal" class="nav-link-editorial transition-colors hover:text-crimson">Jadwal Misa</a>
-                <a href="{{ route('landing.index') }}#warta" data-nav-section="warta" class="nav-link-editorial transition-colors hover:text-crimson">Warta</a>
                 <a href="{{ route('landing.index') }}#galeri" data-nav-section="galeri" class="nav-link-editorial transition-colors hover:text-crimson">Galeri</a>
                 <a href="{{ route('landing.index') }}#lokasi" data-nav-section="lokasi" class="nav-link-editorial transition-colors hover:text-crimson">Lokasi</a>
             </nav>
@@ -119,7 +118,6 @@
                 <a @click="mobileOpen = false" href="{{ route('landing.index') }}#beranda" class="py-1 transition-colors hover:text-crimson">Beranda</a>
                 <a @click="mobileOpen = false" href="{{ route('landing.index') }}#profil" class="py-1 transition-colors hover:text-crimson">Profil & Sejarah</a>
                 <a @click="mobileOpen = false" href="{{ route('landing.index') }}#jadwal" class="py-1 transition-colors hover:text-crimson">Jadwal Misa & Kegiatan</a>
-                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#warta" class="py-1 transition-colors hover:text-crimson">Warta & Pengumuman</a>
                 <a @click="mobileOpen = false" href="{{ route('landing.index') }}#galeri" class="py-1 transition-colors hover:text-crimson">Galeri Foto</a>
                 <a @click="mobileOpen = false" href="{{ route('landing.index') }}#lokasi" class="py-1 transition-colors hover:text-crimson">Lokasi & Kontak</a>
             </nav>
@@ -189,7 +187,7 @@
                     <ul class="space-y-2 text-sm text-[#D7CEC0]">
                         <li><a href="{{ route('landing.index') }}#profil" class="transition-colors hover:text-gold-light">Profil & Sejarah Gereja</a></li>
                         <li><a href="{{ route('landing.index') }}#jadwal" class="transition-colors hover:text-gold-light">Jadwal Misa & Kegiatan</a></li>
-                        <li><a href="{{ route('landing.index') }}#warta" class="transition-colors hover:text-gold-light">Warta Lingkungan</a></li>
+                        <li><a href="{{ route('landing.index') }}#galeri" class="transition-colors hover:text-gold-light">Galeri Kegiatan</a></li>
                         <li><a href="{{ route('landing.index') }}#lokasi" class="transition-colors hover:text-gold-light">Peta Lokasi & Sekretariat</a></li>
                     </ul>
                 </div>

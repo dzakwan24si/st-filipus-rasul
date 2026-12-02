@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Announcement;
 use App\Models\GalleryItem;
 use App\Models\KartuKeluarga;
 use App\Models\MassSchedule;
@@ -20,13 +19,6 @@ class LandingController extends Controller
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->get();
-
-        $announcements = Announcement::query()
-            ->where('is_published', true)
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
-            ->take(6)
             ->get();
 
         $galleryItems = GalleryItem::query()
@@ -57,32 +49,8 @@ class LandingController extends Controller
             'schedules' => $schedules,
             'highlightSchedule' => $highlightSchedule,
             'isSunday' => $isSunday,
-            'announcements' => $announcements,
             'galleryItems' => $galleryItems,
             'stats' => $stats,
-        ]);
-    }
-
-    public function showAnnouncement(string $slug)
-    {
-        $settings = SiteSetting::allCached();
-
-        $announcement = Announcement::query()
-            ->where('slug', $slug)
-            ->where('is_published', true)
-            ->firstOrFail();
-
-        $recentAnnouncements = Announcement::query()
-            ->where('is_published', true)
-            ->where('id', '!=', $announcement->id)
-            ->orderByDesc('published_at')
-            ->take(3)
-            ->get();
-
-        return view('landing.announcement', [
-            'settings' => $settings,
-            'announcement' => $announcement,
-            'recentAnnouncements' => $recentAnnouncements,
         ]);
     }
 }

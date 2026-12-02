@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Announcement;
 use App\Models\ChurchLeader;
 use App\Models\GalleryItem;
 use App\Models\MassSchedule;
@@ -96,41 +95,6 @@ class CmsSeeder extends Seeder
                     'created_at' => now(),
                     'updated_at' => now(),
                 ],
-            ]);
-        }
-
-        if (Announcement::count() === 0) {
-            Announcement::create([
-                'title' => 'Peresmian Kuasi Paroki Kristus Raja Semesta Alam Pasir Putih',
-                'slug' => 'peresmian-kuasi-paroki-kristus-raja-semesta-alam-pasir-putih',
-                'category' => 'Berita Paroki',
-                'excerpt' => 'Bersama Mgr. Vitus Rubianto Solichin, S.X., status gereja di Pasir Putih resmi ditingkatkan menjadi Kuasi Paroki pada 18 Januari 2026.',
-                'content' => '<p>Puji syukur kepada Tuhan Yang Maha Kasih. Pada hari Minggu, 18 Januari 2026, Uskup Keuskupan Padang <strong>Mgr. Vitus Rubianto Solichin, S.X.</strong> telah memimpin Perayaan Ekaristi peresmian <strong>Kuasi Paroki Kristus Raja Semesta Alam Pasir Putih</strong> beserta pemberkatan pastoran dan pelantikan Dewan Pengurus Paroki (DPP).</p><p>Sebagai bagian dari Kuasi Paroki Pasir Putih yang dipimpin oleh Pastor Kepala Paroki <strong>P. Otto Procesus Hasugian, Pr.</strong>, umat Lingkungan St. Filipus Rasul diajak untuk semakin aktif ambil bagian dalam kehidupan liturgis, katekese, dan pelayanan kasih di lingkungan masing-masing.</p>',
-                'cover_image' => 'cms/gereja-tampak-depan.png',
-                'published_at' => '2026-01-18',
-                'is_published' => true,
-            ]);
-
-            Announcement::create([
-                'title' => 'Pemutakhiran Data Umat & Kartu Keluarga BIDUK 2026',
-                'slug' => 'pemutakhiran-data-umat-dan-kk-biduk-2026',
-                'category' => 'Pengumuman Lingkungan',
-                'excerpt' => 'Himbauan bagi seluruh kepala keluarga di Lingkungan St. Filipus Rasul untuk memperbarui data kelahiran, sakramen, dan domisili luar kota.',
-                'content' => '<p>Dalam rangka tertib administrasi pastoral Keuskupan Padang (sistem BIDUK), pengurus Lingkungan St. Filipus Rasul terus melakukan pendataan dan pemutakhiran data Kepala Keluarga beserta seluruh anggota keluarga.</p><p>Bagi keluarga yang belum memiliki Nomor KK BIDUK, mengalami penambahan anggota keluarga, anggota yang sudah menerima Sakramen Baptis/Krisma, ataupun anggota keluarga yang sedang bekerja atau kuliah di luar kota, mohon segera menghubungi Sekretaris atau Ketua Lingkungan agar data tercatat akurat.</p>',
-                'cover_image' => 'cms/gereja-interior.png',
-                'published_at' => '2026-06-25',
-                'is_published' => true,
-            ]);
-
-            Announcement::create([
-                'title' => 'Pelayanan Doa Lingkungan & Pendataan Umat Baru',
-                'slug' => 'pelayanan-doa-lingkungan-dan-pendataan-umat-baru',
-                'category' => 'Warta Lingkungan',
-                'excerpt' => 'Informasi bagi umat Katolik yang baru berdomisili di wilayah Siak Hulu, Kubang, dan Marpoyan Damai untuk bergabung di Lingkungan St. Filipus Rasul.',
-                'content' => '<p>Selamat datang bagi saudara-saudari seiman yang baru berpindah domisili di wilayah pelayanan Lingkungan St. Filipus Rasul (sekitar Jl. KH. Nasution, Kartama, Kubang Raya, Purnama, Pandau, dan Siak Hulu).</p><p>Silakan menghubungi Pengurus Lingkungan setelah Misa Minggu atau melalui kontak sekretariat untuk pendaftaran Kartu Keluarga lingkungan dan penjadwalan kunjungan pastoral.</p>',
-                'cover_image' => 'cms/gereja-petugas-liturgi.png',
-                'published_at' => '2026-10-15',
-                'is_published' => true,
             ]);
         }
 

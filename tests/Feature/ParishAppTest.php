@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Announcement;
 use App\Models\GalleryItem;
 use App\Models\KartuKeluarga;
 use App\Models\KasTransaction;
@@ -29,7 +28,7 @@ class ParishAppTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_public_landing_page_and_announcement_render_without_pengurus_section(): void
+    public function test_public_landing_page_renders_without_pengurus_or_warta_section(): void
     {
         $response = $this->get('/');
 
@@ -39,11 +38,7 @@ class ParishAppTest extends TestCase
         $response->assertSee('Perayaan Ekaristi Hari Minggu');
         $response->assertSee('72 KK');
         $response->assertDontSee('Pastor & Pengurus Lingkungan');
-
-        $announcement = Announcement::where('is_published', true)->firstOrFail();
-        $this->get('/warta/' . $announcement->slug)
-            ->assertOk()
-            ->assertSee($announcement->title);
+        $response->assertDontSee('Warta & Pengumuman Lingkungan');
     }
 
     public function test_unauthenticated_admin_redirects_to_login_and_login_works(): void
@@ -80,7 +75,6 @@ class ParishAppTest extends TestCase
             '/admin/kas',
             '/admin/cms/landing-page',
             '/admin/cms/jadwal',
-            '/admin/cms/warta',
             '/admin/cms/galeri',
             '/admin/users',
         ];
@@ -420,18 +414,6 @@ class ParishAppTest extends TestCase
             'is_active' => '1',
         ])->assertRedirect();
         $this->delete('/admin/cms/jadwal/' . $jadwal->id)->assertRedirect();
-
-        // CMS Warta CRUD
-        $this->post('/admin/cms/warta', [
-            'title' => 'Warta Uji Lingkungan',
-            'category' => 'Pengumuman',
-            'content' => 'Isi warta lengkap untuk pengujian.',
-            'is_published' => '1',
-            'cover_image' => UploadedFile::fake()->image('warta.jpg'),
-        ])->assertRedirect();
-        $warta = Announcement::where('title', 'Warta Uji Lingkungan')->firstOrFail();
-        $this->get('/warta/' . $warta->slug)->assertOk()->assertSee('Isi warta lengkap untuk pengujian.');
-        $this->delete('/admin/cms/warta/' . $warta->id)->assertRedirect();
 
         // CMS Galeri CRUD
         $this->post('/admin/cms/galeri', [

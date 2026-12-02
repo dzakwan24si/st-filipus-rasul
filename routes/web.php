@@ -4,7 +4,6 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CmsGaleriController;
 use App\Http\Controllers\Admin\CmsJadwalController;
 use App\Http\Controllers\Admin\CmsLandingController;
-use App\Http\Controllers\Admin\CmsWartaController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DomisiliLuarKotaController;
 use App\Http\Controllers\Admin\KartuKeluargaController;
@@ -19,7 +18,6 @@ use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
-Route::get('/warta/{slug}', [LandingController::class, 'showAnnouncement'])->name('landing.announcement');
 
 // Admin Auth
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
@@ -87,11 +85,6 @@ Route::middleware(['auth', 'perm'])->prefix('admin')->name('admin.')->group(func
         Route::post('/jadwal', [CmsJadwalController::class, 'store'])->name('jadwal.store');
         Route::put('/jadwal/{massSchedule}', [CmsJadwalController::class, 'update'])->name('jadwal.update');
         Route::delete('/jadwal/{massSchedule}', [CmsJadwalController::class, 'destroy'])->name('jadwal.destroy');
-
-        Route::get('/warta', [CmsWartaController::class, 'index'])->name('warta.index');
-        Route::post('/warta', [CmsWartaController::class, 'store'])->name('warta.store');
-        Route::put('/warta/{announcement}', [CmsWartaController::class, 'update'])->name('warta.update');
-        Route::delete('/warta/{announcement}', [CmsWartaController::class, 'destroy'])->name('warta.destroy');
 
         Route::get('/galeri', [CmsGaleriController::class, 'index'])->name('galeri.index');
         Route::post('/galeri', [CmsGaleriController::class, 'store'])->name('galeri.store');
