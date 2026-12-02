@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\GalleryItem;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class CmsGaleriController extends Controller
 {
@@ -29,7 +29,7 @@ class CmsGaleriController extends Controller
             'image' => ['required', 'image', 'max:5120'],
         ]);
 
-        $data['image'] = $request->file('image')->store('cms/galeri', 'public');
+        $data['image'] = MediaStorage::storeImage($request->file('image'), 'cms/galeri');
         $data['sort_order'] = $data['sort_order'] ?? 0;
         $data['is_active'] = $request->boolean('is_active');
 
@@ -50,10 +50,8 @@ class CmsGaleriController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            if ($galleryItem->image && str_starts_with($galleryItem->image, 'cms/galeri/')) {
-                Storage::disk('public')->delete($galleryItem->image);
-            }
-            $data['image'] = $request->file('image')->store('cms/galeri', 'public');
+            MediaStorage::delete($galleryItem->image, 'cms/galeri/');
+            $data['image'] = MediaStorage::storeImage($request->file('image'), 'cms/galeri');
         }
 
         $data['sort_order'] = $data['sort_order'] ?? 0;
@@ -66,9 +64,7 @@ class CmsGaleriController extends Controller
 
     public function destroy(GalleryItem $galleryItem)
     {
-        if ($galleryItem->image && str_starts_with($galleryItem->image, 'cms/galeri/')) {
-            Storage::disk('public')->delete($galleryItem->image);
-        }
+        MediaStorage::delete($galleryItem->image, 'cms/galeri/');
 
         $galleryItem->delete();
 

@@ -30,7 +30,7 @@
         @if($announcement->cover_image)
             <div class="mt-8 overflow-hidden rounded-xl border border-line bg-white shadow-sm">
                 <img
-                    src="{{ asset('storage/' . $announcement->cover_image) }}"
+                    src="{{ \App\Support\MediaStorage::url($announcement->cover_image) }}"
                     alt="{{ $announcement->title }}"
                     width="1200"
                     height="675"

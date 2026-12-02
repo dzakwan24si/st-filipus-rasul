@@ -144,13 +144,33 @@
     color: #7A1C24;
 }
 
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-toast {
+    animation: toastSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.progress-bar-animated {
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
     .hero-ken-burns,
     .hero-animate,
-    .live-pulse-ring {
+    .live-pulse-ring,
+    .animate-toast {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;

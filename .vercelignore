@@ -1,0 +1,10 @@
+/vendor
+/node_modules
+/storage/*.key
+/storage/logs/*.log
+/storage/app/public/cms
+/.phpunit.cache
+.env
+.env.backup
+.env.production
+.phpunit.result.cache

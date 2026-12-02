@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
 
 class CmsLandingController extends Controller
@@ -88,7 +89,9 @@ class CmsLandingController extends Controller
 
         foreach (['hero_image' => 'hero', 'about_image' => 'about', 'pastor_image' => 'about'] as $fileKey => $group) {
             if ($request->hasFile($fileKey)) {
-                $path = $request->file($fileKey)->store('cms', 'public');
+                $old = SiteSetting::get($fileKey);
+                MediaStorage::delete($old, 'cms/');
+                $path = MediaStorage::storeImage($request->file($fileKey), 'cms');
                 SiteSetting::set($fileKey, $path, $group);
             }
         }

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class CmsWartaController extends Controller
@@ -24,7 +24,7 @@ class CmsWartaController extends Controller
         $data = $this->validateAnnouncement($request);
 
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('cms/warta', 'public');
+            $data['cover_image'] = MediaStorage::storeImage($request->file('cover_image'), 'cms/warta');
         }
 
         $baseSlug = Str::slug($data['title']) ?: 'warta-' . time();
@@ -45,10 +45,8 @@ class CmsWartaController extends Controller
         $data = $this->validateAnnouncement($request);
 
         if ($request->hasFile('cover_image')) {
-            if ($announcement->cover_image && str_starts_with($announcement->cover_image, 'cms/warta/')) {
-                Storage::disk('public')->delete($announcement->cover_image);
-            }
-            $data['cover_image'] = $request->file('cover_image')->store('cms/warta', 'public');
+            MediaStorage::delete($announcement->cover_image, 'cms/warta/');
+            $data['cover_image'] = MediaStorage::storeImage($request->file('cover_image'), 'cms/warta');
         }
 
         $announcement->update($data);
@@ -58,9 +56,7 @@ class CmsWartaController extends Controller
 
     public function destroy(Announcement $announcement)
     {
-        if ($announcement->cover_image && str_starts_with($announcement->cover_image, 'cms/warta/')) {
-            Storage::disk('public')->delete($announcement->cover_image);
-        }
+        MediaStorage::delete($announcement->cover_image, 'cms/warta/');
 
         $announcement->delete();
 

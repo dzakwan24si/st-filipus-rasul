@@ -24,6 +24,12 @@
         <div
             x-show="sidebarOpen"
             x-cloak
+            x-transition:enter="transition-opacity ease-out duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity ease-in duration-150"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
             @click="sidebarOpen = false"
             class="fixed inset-0 z-40 bg-black/60 lg:hidden"
         ></div>
@@ -69,9 +75,14 @@
                 <div>
                     <a
                         href="{{ route('admin.dashboard') }}"
-                        class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-semibold transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-crimson text-white shadow-sm' : 'text-[#E7DFD3] hover:bg-white/10' }}"
+                        class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-semibold transition-[background-color,transform] duration-200 hover:translate-x-0.5 {{ request()->routeIs('admin.dashboard') ? 'bg-crimson text-white shadow-sm' : 'text-[#E7DFD3] hover:bg-white/10' }}"
                     >
-                        <span class="h-2 w-2 rounded-full {{ request()->routeIs('admin.dashboard') ? 'bg-gold-light' : 'bg-white/40' }}"></span>
+                        <span class="relative flex h-2 w-2">
+                            @if(request()->routeIs('admin.dashboard'))
+                                <span class="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-gold-light"></span>
+                            @endif
+                            <span class="relative inline-flex h-2 w-2 rounded-full {{ request()->routeIs('admin.dashboard') ? 'bg-gold-light' : 'bg-white/40' }}"></span>
+                        </span>
                         <span>Dashboard Utama</span>
                     </a>
                 </div>
@@ -216,14 +227,30 @@
             {{-- Content --}}
             <main class="flex-1 p-4 sm:p-8">
                 @if(session('success'))
-                    <div class="mb-6 flex items-center justify-between rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-3.5 text-sm font-semibold text-emerald-900 shadow-sm">
+                    <div
+                        x-data="{ show: true }"
+                        x-show="show"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100"
+                        x-transition:leave-end="opacity-0"
+                        class="animate-toast mb-6 flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-3.5 text-sm font-semibold text-emerald-900 shadow-sm"
+                    >
                         <span>{{ session('success') }}</span>
+                        <button type="button" @click="show = false" aria-label="Tutup pesan" class="rounded px-2 py-0.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100">Tutup</button>
                     </div>
                 @endif
 
                 @if(session('error'))
-                    <div class="mb-6 flex items-center justify-between rounded-xl border border-rose-300 bg-rose-50 px-5 py-3.5 text-sm font-semibold text-rose-900 shadow-sm">
+                    <div
+                        x-data="{ show: true }"
+                        x-show="show"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100"
+                        x-transition:leave-end="opacity-0"
+                        class="animate-toast mb-6 flex items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 px-5 py-3.5 text-sm font-semibold text-rose-900 shadow-sm"
+                    >
                         <span>{{ session('error') }}</span>
+                        <button type="button" @click="show = false" aria-label="Tutup pesan" class="rounded px-2 py-0.5 text-xs font-bold text-rose-800 hover:bg-rose-100">Tutup</button>
                     </div>
                 @endif
 

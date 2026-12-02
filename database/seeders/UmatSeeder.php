@@ -266,14 +266,14 @@ class UmatSeeder extends Seeder
             ['no' => 1, 'kk_name' => 'Benyamin Basuki Yulianto', 'biduk' => true, 'no_biduk' => 'K000590168', 'kontak' => '0812 7521 598', 'alamat' => 'Komp. Panca Surya Garden Kubang Raya', 'members' => [
                 ['Benyamin Basuki Yulianto', 'Suami', 'Gunung Kidul', 26808, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['Eikanina Munthe', 'Istri', 'Medan', 26841, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['Regina Abby Ayugatha Vinastika', 'Anak', 'Medan', 38460, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Keluar Daerah'],
-                ['Brigita Ruyi Vinastika', 'Anak', 'Pekanbaru', 39668, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Keluar Daerah'],
+                ['Regina Abby Ayugatha Vinastika', 'Anak', 'Medan', 38460, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Keluar Daerah'],
+                ['Brigita Ruyi Vinastika', 'Anak', 'Pekanbaru', 39668, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Keluar Daerah'],
             ]],
             ['no' => 2, 'kk_name' => 'Figueredo Bertolomeus Dasilva', 'biduk' => true, 'no_biduk' => 'K000288167', 'kontak' => '0812 7610 0644', 'alamat' => 'Perum Taman Anggrek D-5 Jl. Ramba Raya Kubang', 'members' => [
                 ['Figueredo Bertolomeus Dasilva', 'Suami', 'Carh-ai', 26275, 'L', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
                 ['Fransiska Duma Sari Manullang', 'Istri', 'Pekanbaru', 27577, 'P', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
-                ['Heppy Kristina Natalia', 'Anak', 'Pekanbaru', 36148, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Kerja Luar Pekanbaru'],
-                ['Bernadete Yolanda Grace', 'Anak', 'Pekanbaru', 37141, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Keluar Daerah'],
+                ['Heppy Kristina Natalia', 'Anak', 'Pekanbaru', 36148, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Kerja Luar Pekanbaru'],
+                ['Bernadete Yolanda Grace', 'Anak', 'Pekanbaru', 37141, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Keluar Daerah'],
             ]],
             ['no' => 3, 'kk_name' => 'Rafael Heri Sutrisno', 'biduk' => true, 'no_biduk' => 'K000517121', 'kontak' => null, 'alamat' => 'Perum Citramas Colourland, Jl. Sialang Indah Siak Hulu', 'members' => [
                 ['Rafael Heri Sutrisno', 'Suami', 'Solo', 25256, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
@@ -281,26 +281,26 @@ class UmatSeeder extends Seeder
             ]],
             ['no' => 4, 'kk_name' => 'Margareta Siti Supari (bu de Narto)', 'biduk' => true, 'no_biduk' => 'K000618314', 'kontak' => null, 'alamat' => 'Jl. Arengka Ujung Dusun II Keramat Sakti Siak Hulu', 'members' => [
                 ['Margareta Siti Supari (bu de Narto)', 'KK', 'Solo', 19308, 'P', 'lansia', 'katolik', false, 'katolik', 'aktif', null],
-                ['Agnes Harsa Alteleria', 'Cucu', 'Pekanbaru', 37048, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', 'Belajar Luar Kota'],
-                ['Mukti Oktaviando', 'Cucu', 'Pekanbaru', 38289, 'L', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['Agnes Harsa Alteleria', 'Cucu', 'Pekanbaru', 37048, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Belajar Luar Kota'],
+                ['Mukti Oktaviando', 'Cucu', 'Pekanbaru', 38289, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 5, 'kk_name' => 'Marihot Padang Antonius', 'biduk' => true, 'no_biduk' => 'K000558963', 'kontak' => '082169848544', 'alamat' => 'Dusun IV Kasang Kulim - Kubang', 'ket' => 'Nikah Beda gereja (Perkawinan perlu dibereskan)', 'members' => [
                 ['Marihot Padang Antonius', 'Suami', 'Mungkur', 29175, 'L', 'dewasa', 'katolik', false, 'non_katolik', 'aktif', 'Nikah Beda gereja'],
                 ['Mariance Theresia Naibaho', 'Istri', 'Medan', 28807, 'P', 'dewasa', 'katolik', true, 'non_katolik', 'aktif', null],
-                ['Ardhiani Arie Syaputra Padang', 'Anak', 'Sidikalang', 37612, 'L', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['Ardhiani Arie Syaputra Padang', 'Anak', 'Sidikalang', 37612, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
                 ['Marco Olihta Padang', 'Anak', 'Medan', 39954, 'L', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 6, 'kk_name' => 'Metodius Gea', 'biduk' => true, 'no_biduk' => 'K000549998', 'kontak' => '0821 7253 7890', 'alamat' => 'Jl. Kubang Raya Dusun II Kramat Sakti Siak Hulu', 'members' => [
                 ['Metodius Gea', 'Suami', 'Boroganju', 23519, 'L', 'lansia', 'katolik', true, 'katolik', 'aktif', null],
                 ['Rosmaini', 'Istri', 'Padang', 25203, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['Fransisco Antoni Gea', 'Anak', 'Pekanbaru', 34931, 'L', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
-                ['Agnesia Liliyanti Gea', 'Anak', 'Pekanbaru', 36758, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['Fransisco Antoni Gea', 'Anak', 'Pekanbaru', 34931, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['Agnesia Liliyanti Gea', 'Anak', 'Pekanbaru', 36758, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 7, 'kk_name' => 'Timotius Otani Zega', 'biduk' => true, 'no_biduk' => 'K000558952', 'kontak' => '0812 6804 8259', 'alamat' => 'Perum Grand Gaza Al-Hadi Blok L/14 Kubang', 'members' => [
                 ['Timotius Otani Zega', 'Suami', 'Aramo', 27084, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['Rosalina Harefa', 'Istri', "Loloana'a", 29997, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['Bernadeth Nadine Zega', 'Anak', 'Aramo', 39191, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Luar Kota'],
-                ['Chatarine Angelica Zega', 'Anak', 'Palangkaraya', 39567, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Luar Kota'],
+                ['Bernadeth Nadine Zega', 'Anak', 'Aramo', 39191, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Luar Kota'],
+                ['Chatarine Angelica Zega', 'Anak', 'Palangkaraya', 39567, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Belajar Luar Kota'],
                 ['Stefani Carolina Zega', 'Anak', 'Kampar', 40173, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['Roberto Rofan Zega', 'Anak', 'Pekanbaru', 40570, 'L', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['Guido Alfons Zega', 'Anak', 'Pekanbaru', 41583, 'L', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
@@ -319,7 +319,7 @@ class UmatSeeder extends Seeder
                 ['Meity Ernita Putriani Sitorus', 'Istri', 'Pangkalan Susu', 31927, 'P', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
                 ['Imanuel Hasiholan Saragih', 'Anak', 'Pekanbaru', 42019, 'L', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['Theresia Uli Artha Saragih', 'Anak', 'Pekanbaru', 43194, 'P', 'anak', 'belum_baptis', false, 'belum_menikah', 'aktif', null],
-                ['Amiel Cristo Benedictus Saragih', 'Anak', 'Pekanbaru', 43914, 'L', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
+                ['Amiel Cristo Benedictus Saragih', 'Anak', 'Pekanbaru', 43914, 'L', 'anak', 'belum_baptis', false, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 10, 'kk_name' => 'Agustinus Sumarno', 'biduk' => true, 'no_biduk' => 'K000558940', 'kontak' => '08136551980', 'alamat' => 'Jl. Intan Blok F No. 15 Perumahan Sidomulyo Residence Kartama', 'members' => [
                 ['Agustinus Sumarno', 'Suami', 'Ngawi', 27121, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
@@ -329,13 +329,13 @@ class UmatSeeder extends Seeder
             ]],
             ['no' => 11, 'kk_name' => 'Kornelius Ary Utomo', 'biduk' => true, 'no_biduk' => 'K000662677', 'kontak' => null, 'alamat' => null, 'members' => [
                 ['Kornelius Ary Utomo', 'KK', 'Pekanbaru', 36250, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
-                ['Patricia Endah Septiana', 'Adik', 'Pekanbaru', 37158, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
-                ['Angelina Ayu Utama', 'Adik', 'Pekanbaru', 38048, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['Patricia Endah Septiana', 'Adik', 'Pekanbaru', 37158, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['Angelina Ayu Utama', 'Adik', 'Pekanbaru', 38048, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 12, 'kk_name' => 'ATER ANTONIUS TAMBA', 'biduk' => false, 'no_biduk' => null, 'kontak' => '08126800253', 'alamat' => 'Pahlawan Kerja No 32 Marpoyan Damai', 'members' => [
                 ['ATER ANTONIUS TAMBA', 'Suami', 'Simbolon', null, 'L', 'lansia', 'katolik', true, 'katolik', 'aktif', null],
                 ['Dorlin Simanullang', 'Istri', 'Lubuk Pakam', null, 'P', 'lansia', 'katolik', true, 'katolik', 'aktif', null],
-                ['Fransiska Berlian Anita Sari Tamba', 'Anak', 'Pekanbaru', null, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', 'Bekerja Luar Kota'],
+                ['Fransiska Berlian Anita Sari Tamba', 'Anak', 'Pekanbaru', null, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Bekerja Luar Kota'],
             ]],
             ['no' => 13, 'kk_name' => 'DAMIANUS JULIET', 'biduk' => true, 'no_biduk' => null, 'kontak' => '081275492274', 'alamat' => 'Jalan KH. Nasution Kubang Jaya', 'members' => [
                 ['DAMIANUS JULIET', 'Suami', null, 24253, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
@@ -357,12 +357,12 @@ class UmatSeeder extends Seeder
                 ['VINSENTIUS (dokter)', 'Suami', 'T. Balai Karimun', 24073, 'L', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
                 ['SURYANI', 'Istri', 'Padang Panjang', 24864, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['JOSHUA TANUWIJAYA', 'Anak', 'Lipat Kain', 36254, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
-                ['AGNES STEPHANI TANUWIJAYA', 'Anak', 'Pekanbaru', 37489, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', 'Luar Kota'],
+                ['AGNES STEPHANI TANUWIJAYA', 'Anak', 'Pekanbaru', 37489, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Luar Kota'],
             ]],
             ['no' => 17, 'kk_name' => 'ELIAS KARIAMAN PARDINGOTAN GIRSANG', 'biduk' => true, 'no_biduk' => null, 'kontak' => '081362356021 / 081267268117', 'alamat' => 'Perum BMP IV Blok A No. 37 Jalan Purnama Ujung Siak Hulu', 'members' => [
                 ['ELIAS KARIAMAN PARDINGOTAN GIRSANG', 'Suami', 'Labanuba', 25497, 'L', 'dewasa', 'belum_baptis', false, 'katolik', 'aktif', 'Suami Belum Baptis katolik'],
                 ['ERNA RISMAWATI SARAGAI', 'Istri', 'Panetonga', 25866, 'P', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
-                ['ELISABBETH KASIH MATRIONE G.', 'Anak', 'Pekanbaru', 38807, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Kuliah di Medan'],
+                ['ELISABBETH KASIH MATRIONE G.', 'Anak', 'Pekanbaru', 38807, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Kuliah di Medan'],
             ]],
             ['no' => 18, 'kk_name' => 'FRANSISKA SUCIATI', 'biduk' => true, 'no_biduk' => 'K000587835', 'kontak' => '081371161855', 'alamat' => 'Jalan KH. Nasution Gang Cendana No. 78', 'members' => [
                 ['FRANSISKA SUCIATI', 'KK', 'Tulung Agung', 21217, 'P', 'lansia', 'katolik', true, 'janda_duda', 'aktif', 'Janda'],
@@ -381,9 +381,9 @@ class UmatSeeder extends Seeder
             ['no' => 21, 'kk_name' => 'GERARDUS GEREN SIGIRO', 'biduk' => true, 'no_biduk' => 'K000518705', 'kontak' => '085363822812', 'alamat' => 'Jalan Purnama X Pandau Jaya', 'members' => [
                 ['GERARDUS GEREN SIGIRO', 'Suami', 'Binjai', 31215, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['RESTI VERENA BR. SIJABAT', 'Istri', 'Samosir', 25571, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['REGINA NOVIANTI BR. SIGIRO', 'Anak', 'Pekanbaru', 37036, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
+                ['REGINA NOVIANTI BR. SIGIRO', 'Anak', 'Pekanbaru', 37036, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['PATRISIUS JODI SIGIRO', 'Anak', 'Pekanbaru', 37709, 'L', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
-                ['CECILIA NOVELA BR. SIGIRO', 'Anak', 'Pekanbaru', 39389, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
+                ['CECILIA NOVELA BR. SIGIRO', 'Anak', 'Pekanbaru', 39389, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['KATARINA ANGELIA BR. SIGIRO', 'Anak', 'Pekanbaru', 40008, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 22, 'kk_name' => 'HAPOSAN TUMANGGOR', 'biduk' => true, 'no_biduk' => 'K000587836', 'kontak' => '081269218413 / 085271815576', 'alamat' => 'Jalan Pahlawan Kerja Gang Dame', 'members' => [
@@ -433,7 +433,7 @@ class UmatSeeder extends Seeder
             ['no' => 29, 'kk_name' => 'LAMBERTUS BURI RAIN', 'biduk' => true, 'no_biduk' => null, 'kontak' => '0812 7627 045', 'alamat' => 'Jalan Purnama Gang Pinang Siak Hulu', 'members' => [
                 ['LAMBERTUS BURI RAIN', 'Suami', 'Nihaone', 23867, 'L', 'lansia', 'katolik', true, 'katolik', 'aktif', null],
                 ['MONIKA YONA ESTER', 'Istri', null, 25407, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['ANNEKE INABOLEN BURI RAIN', 'Anak', 'Pekanbaru', 38884, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['ANNEKE INABOLEN BURI RAIN', 'Anak', 'Pekanbaru', 38884, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 30, 'kk_name' => 'LUSIANUS OTANI TELAUMBANUA', 'biduk' => true, 'no_biduk' => 'K000558912', 'kontak' => '081275350888', 'alamat' => 'Perumahan Pandau Permai Blok A-7/25 Siak Hulu', 'members' => [
                 ['LUSIANUS OTANI TELAUMBANUA', 'Suami', 'Tuhemberau', 27323, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
@@ -450,7 +450,7 @@ class UmatSeeder extends Seeder
             ['no' => 32, 'kk_name' => 'MARIUS JUMARI', 'biduk' => true, 'no_biduk' => 'K000557799', 'kontak' => '08127686660', 'alamat' => 'Perum Citra Mas Colour Land C-8 Siak Hulu', 'members' => [
                 ['MARIUS JUMARI', 'Suami', 'Pekanbaru', 28155, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['VERONIKA SIMANJUNTAK', 'Istri', 'Huta Bulu', 32145, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['SISILIA ANGELINE MARISCA', 'Anak', 'Pekanbaru', 39097, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Kuliah di Semarang'],
+                ['SISILIA ANGELINE MARISCA', 'Anak', 'Pekanbaru', 39097, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Kuliah di Semarang'],
                 ['LAURENSIA', 'Anak', 'Pekanbaru', 40379, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['NATHANAEL SUBASTIAN', 'Anak', 'Pekanbaru', 42712, 'L', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
             ]],
@@ -459,11 +459,11 @@ class UmatSeeder extends Seeder
                 ['Veronica Ardiyah Trisyani', 'Istri', 'Solo Baru', 27325, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['Christine Jeni Verlanda Omba', 'Anak', 'Yogyakarta', 37007, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
                 ['Arnoldus Satria Kurniawan Lagam', 'Anak', 'Pekanbaru', 37912, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Kuliah di Medan'],
-                ['Valencia Gracia Putri Japang', 'Anak', 'Pekanbaru', 38620, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
+                ['Valencia Gracia Putri Japang', 'Anak', 'Pekanbaru', 38620, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 34, 'kk_name' => 'MIAN TAMBUNAN', 'biduk' => true, 'no_biduk' => 'K000558926', 'kontak' => '081371922605', 'alamat' => 'Jalan Pahlawan Kerja Gang Dame', 'members' => [
                 ['MIAN TAMBUNAN', 'KK', 'Gomit', 26070, 'P', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
-                ['SANTA ANGELIA', 'Anak', 'Pekanbaru', 36255, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Anak Belum Masuk KK (NIK Double)'],
+                ['SANTA ANGELIA', 'Anak', 'Pekanbaru', 36255, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Anak Belum Masuk KK (NIK Double)'],
             ]],
             ['no' => 35, 'kk_name' => 'LEONARDO ARMINTO LUMBAN BATU', 'biduk' => true, 'no_biduk' => null, 'kontak' => null, 'alamat' => 'Jalan Pahlawan Kerja Gang Dame', 'members' => [
                 ['LEONARDO ARMINTO LUMBAN BATU', 'Suami', 'Pekanbaru', '06 Juli 1995', 'L', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
@@ -478,13 +478,13 @@ class UmatSeeder extends Seeder
             ]],
             ['no' => 37, 'kk_name' => 'PAULUS BIGMAN JOHNSON MANURUNG', 'biduk' => true, 'no_biduk' => 'K000588188', 'kontak' => '0813 7175 9949', 'alamat' => 'Jalan KH. Nasution (Belakang bank BNI)', 'members' => [
                 ['PAULUS BIGMAN JOHNSON MANURUNG', 'Suami', 'Rengat', 23319, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['NURHAIDA', 'Istri', 'Pekanbaru', 25410, 'P', 'dewasa', 'belum_baptis', true, 'katolik', 'aktif', 'Istri baptis HKBP (Belum baptis Katolik)'],
+                ['NURHAIDA', 'Istri', 'Pekanbaru', 25410, 'P', 'dewasa', 'belum_baptis', false, 'katolik', 'aktif', 'Istri baptis HKBP (Belum baptis Katolik)'],
                 ['Yohanes Patty Raja', 'Anak', 'Jakarta', 35965, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
                 ['Yohana Amanda', 'Anak', 'Jakarta', 33582, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
                 ['Yonathan Sahala Wibowo Manurung', 'Anak', 'Pekanbaru', 35214, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
                 ['Yolanda Cecilia', 'Anak', 'Pekanbaru', 36557, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
                 ['Yoel Kethleen Amelia', 'Anak', 'Pekanbaru', 37213, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
-                ['YOSE ARMANDO MANURUNG', 'Anak', 'Pekanbaru', 33948, 'L', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
+                ['YOSE ARMANDO MANURUNG', 'Anak', 'Pekanbaru', 33948, 'L', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 38, 'kk_name' => 'PAULUS KELO SILA', 'biduk' => true, 'no_biduk' => null, 'kontak' => '081371395961 / 081268780662', 'alamat' => 'Jalan Purnama IV Gang Panut Siak Hulu', 'ket' => 'Belum Daftar KK Biduk', 'members' => [
                 ['PAULUS KELO SILA', 'Suami', null, null, 'L', 'lansia', 'katolik', true, 'katolik', 'aktif', null],
@@ -524,9 +524,9 @@ class UmatSeeder extends Seeder
             ]],
             ['no' => 44, 'kk_name' => 'ROHANI SITUMORANG', 'biduk' => true, 'no_biduk' => 'K000587862', 'kontak' => '081365539372', 'alamat' => 'Perum Kharisma Blok C 11 Jalan Purnama Ujung Siak Hulu', 'members' => [
                 ['ROHANI SITUMORANG', 'KK', 'Medan', 26331, 'P', 'dewasa', 'katolik', false, 'janda_duda', 'aktif', 'Single Parents'],
-                ['BRIQZIDA ALVES PUTRI', 'Anak', 'Pekanbaru', 37106, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
+                ['BRIQZIDA ALVES PUTRI', 'Anak', 'Pekanbaru', 37106, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['ALLESANDRO ALVES', 'Anak', 'Pekanbaru', 38443, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
-                ['MARGARETH JACQUALINE ALVES', 'Anak', 'Pekanbaru', 39751, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
+                ['MARGARETH JACQUALINE ALVES', 'Anak', 'Pekanbaru', 39751, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 45, 'kk_name' => 'SANTINO GOMES', 'biduk' => true, 'no_biduk' => 'K000558919', 'kontak' => '0812 7773 0350', 'alamat' => 'Jalan Ketapang No. 18 Marpoyan Damai', 'members' => [
                 ['SANTINO GOMES', 'Suami', 'Lospalos', 29373, 'L', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
@@ -538,20 +538,20 @@ class UmatSeeder extends Seeder
                 ['SAUT MARTUA LANDU ALDUS SIGIRO', 'Suami', 'Binjai', 25729, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['Yessie Angraini Monika Magdalena', 'Istri', 'Bangkinang', 31792, 'P', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
                 ['MARSHAL WILANMER Sirilus Sigiro', 'Anak', 'Pekanbaru', 36704, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
-                ['Martina Widya Margereta Sigiro', 'Anak', 'Pekanbaru', 37286, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
+                ['Martina Widya Margereta Sigiro', 'Anak', 'Pekanbaru', 37286, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
                 ['Genelbe Sandy Eleanora Sigiro', 'Anak', 'Pekanbaru', 43501, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
                 ['Hinsa Andika Jalasve Hieronimus Sigiro', 'Anak', 'Pekanbaru', 44094, 'L', 'anak', 'katolik', false, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 47, 'kk_name' => 'SIPRIANUS RATA', 'biduk' => true, 'no_biduk' => 'K000558929', 'kontak' => '081364138986', 'alamat' => 'Jalan Purnama IV Gang Panut Siak Hulu', 'members' => [
                 ['SIPRIANUS RATA', 'Suami', 'Ende', 26019, 'L', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
                 ['MARIA EMI SRI REJEKI', 'Istri', null, 26424, 'P', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
-                ['FIRGINIA ANGELIA RUGA', 'Anak', 'Pekanbaru', 38497, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
+                ['FIRGINIA ANGELIA RUGA', 'Anak', 'Pekanbaru', 38497, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
             ]],
             ['no' => 48, 'kk_name' => 'STEFANUS ABADAO', 'biduk' => true, 'no_biduk' => null, 'kontak' => '081268701866', 'alamat' => 'Jalan Purnama Gang Pinang Siak Hulu', 'members' => [
                 ['STEFANUS ABADAO', 'Suami', 'Flores', 26659, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['AAN SUGIANINGSIH', 'Istri', 'Purworejo', 28716, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['Yudas Tadeus Eugene Nara Manuk', 'Anak', 'Purworejo', 37862, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
-                ['Clarita Aviliani Gracia Susanti', 'Anak', 'Pekanbaru', 38510, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', 'Luar Kota'],
+                ['Clarita Aviliani Gracia Susanti', 'Anak', 'Pekanbaru', 38510, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Luar Kota'],
             ]],
             ['no' => 49, 'kk_name' => 'HELENA SUWARTI', 'biduk' => true, 'no_biduk' => 'K000559354', 'kontak' => '081371888191', 'alamat' => 'Komplek Pertanian BLPP Marpoyan', 'ket' => 'Suami dan Anak-Anak Protestan', 'members' => [
                 ['HELENA SUWARTI', 'KK', 'Gd. Meneng', 26173, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', 'Suami dan Anak-Anak Protestan'],
@@ -578,7 +578,7 @@ class UmatSeeder extends Seeder
             ['no' => 53, 'kk_name' => 'YOHANES JOKO SASMITO', 'biduk' => true, 'no_biduk' => 'K000558970', 'kontak' => '085355729999', 'alamat' => 'Jalan KH. Nasution Gang Cendana No. 2', 'members' => [
                 ['YOHANES JOKO SASMITO', 'Suami', 'Pekanbaru', 27192, 'L', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
                 ['TOLIANA HUTABARAT', 'Istri', 'Patumpangan', 27619, 'P', 'dewasa', 'katolik', true, 'katolik', 'aktif', null],
-                ['YOHANA MELISA', 'Anak', 'Pekanbaru', 37037, 'P', 'anak', 'katolik', false, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
+                ['YOHANA MELISA', 'Anak', 'Pekanbaru', 37037, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
                 ['DANIEL ALFONSO', 'Anak', 'Pekanbaru', 38477, 'L', 'dewasa', 'katolik', false, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 54, 'kk_name' => 'RAMINA SUARTI', 'biduk' => true, 'no_biduk' => 'K000559347', 'kontak' => null, 'alamat' => 'Jalan KH. Nasution Gang Cendana No. 2', 'ket' => 'Tidak diikutkan dalam iuran sosial karena sudah Lansia', 'members' => [
@@ -606,7 +606,7 @@ class UmatSeeder extends Seeder
                 ['NGIRO LEO AGUNG', 'Suami', 'Yogyakarta', 20833, 'L', 'lansia', 'katolik', true, 'katolik', 'aktif', null],
                 ['ENDANG SRI W. MARTINA', 'Istri', 'Nganjuk', 20491, 'P', 'lansia', 'katolik', false, 'katolik', 'aktif', null],
                 ['PETRUS BAYU KRISTIANTO', 'Anak', 'Nganjuk', 32220, 'L', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', 'Dinas Kerja Luar Kota'],
-                ['FRANSISKA EVIROSARIANA', 'Anak', 'Tanjung Pinang', 30602, 'P', 'anak', 'katolik', true, 'belum_menikah', 'aktif', null],
+                ['FRANSISKA EVIROSARIANA', 'Anak', 'Tanjung Pinang', 30602, 'P', 'dewasa', 'katolik', true, 'belum_menikah', 'aktif', null],
             ]],
             ['no' => 59, 'kk_name' => 'EMERENSIANUS SANGUR', 'biduk' => true, 'no_biduk' => 'K000662668', 'kontak' => '08117529970', 'alamat' => 'Jl. Kedondong IV Perumahan Pandau Permai Blok C. 11 No. 30 Siak Hulu', 'members' => [
                 ['EMERENSIANUS SANGUR', 'KK', 'Maluku', 27281, 'L', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],
@@ -641,7 +641,7 @@ class UmatSeeder extends Seeder
                 ['TALIZIDUHU NDURU', 'KK', 'Buhao', 27466, 'L', 'dewasa', 'katolik', false, 'katolik', 'tidak_aktif', 'Tidak Aktif'],
                 ['SABINA SYAMINA TELAUMBANUA', 'Istri', 'Fadoro Sawo', 28814, 'P', 'dewasa', 'katolik', false, 'katolik', 'tidak_aktif', null],
                 ['KURNIAWAN NDURU', 'Anak', 'Pekanbaru', 35999, 'L', 'dewasa', 'belum_baptis', false, 'belum_menikah', 'tidak_aktif', null],
-                ['FEBY ALPRIANI NDURU', 'Anak', 'Pekanbaru', 37009, 'P', 'anak', 'katolik', false, 'belum_menikah', 'tidak_aktif', null],
+                ['FEBY ALPRIANI NDURU', 'Anak', 'Pekanbaru', 37009, 'P', 'dewasa', 'katolik', false, 'belum_menikah', 'tidak_aktif', null],
             ]],
             ['no' => 65, 'kk_name' => 'RISKI GUNAWAN', 'biduk' => true, 'no_biduk' => 'K000662666', 'kontak' => null, 'alamat' => 'Jl. Mujahirin / Harapan', 'members' => [
                 ['RISKI GUNAWAN', 'KK', 'Pekanbaru', 36427, 'L', 'dewasa', 'katolik', false, 'katolik', 'aktif', null],

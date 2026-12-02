@@ -15,6 +15,8 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    'media_storage' => env('MEDIA_STORAGE', env('VERCEL') ? 'database' : 'local'),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks

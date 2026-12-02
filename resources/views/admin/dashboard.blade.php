@@ -13,23 +13,29 @@
     {{-- 1. Photo-backed Welcome Banner --}}
     <div class="relative overflow-hidden rounded-2xl border border-crimson-dark bg-[#251715] text-white shadow-md">
         <img
-            src="{{ asset('storage/cms/gereja-tampak-samping.png') }}"
+            src="{{ \App\Support\MediaStorage::url('cms/gereja-tampak-samping.png') }}"
             alt="Gereja Katolik Pasir Putih"
-            class="absolute inset-0 h-full w-full object-cover opacity-30"
+            class="hero-ken-burns absolute inset-0 h-full w-full object-cover opacity-30"
         >
         <div class="absolute inset-0 bg-[#251715]/70"></div>
 
         <div class="relative z-10 flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div class="space-y-2">
-                <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-light">
-                    <span class="rounded bg-white/10 px-2.5 py-1">{{ $user?->role_label }}</span>
+                <div class="hero-animate hero-delay-1 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-light">
+                    <span class="inline-flex items-center gap-2 rounded bg-white/10 px-2.5 py-1">
+                        <span class="relative flex h-2 w-2">
+                            <span class="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-gold-light"></span>
+                            <span class="relative inline-flex h-2 w-2 rounded-full bg-gold-light"></span>
+                        </span>
+                        <span>{{ $user?->role_label }}</span>
+                    </span>
                     <span>·</span>
                     <span>{{ \Carbon\Carbon::now('Asia/Jakarta')->translatedFormat('l, d F Y') }}</span>
                 </div>
-                <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">
+                <h2 class="hero-animate hero-delay-2 font-display text-3xl font-bold text-white sm:text-4xl">
                     Selamat Datang, {{ $user?->name }}
                 </h2>
-                <p class="max-w-2xl text-sm leading-relaxed text-[#EFEAE0]">
+                <p class="hero-animate hero-delay-3 max-w-2xl text-sm leading-relaxed text-[#EFEAE0]">
                     @if($user?->jabatan)
                         <strong>{{ $user->jabatan }}</strong> —
                     @endif
@@ -37,19 +43,20 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap gap-2.5">
+            <div class="hero-animate hero-delay-4 flex flex-wrap gap-2.5">
                 @if($user?->canManageUmat())
                     <a
                         href="{{ route('admin.kartu-keluarga.index') }}"
-                        class="inline-flex items-center gap-2 rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-crimson-dark"
+                        class="group inline-flex items-center gap-2 rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-md"
                     >
                         <span>Kelola KK & Umat</span>
+                        <span class="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
                     </a>
                 @endif
                 @if($user?->canManageKas())
                     <a
                         href="{{ route('admin.kas.index') }}"
-                        class="inline-flex items-center gap-2 rounded-lg border border-gold bg-gold px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#8E6727]"
+                        class="group inline-flex items-center gap-2 rounded-lg border border-gold bg-gold px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#8E6727] hover:shadow-md"
                     >
                         <span>Catat Kas Masuk/Keluar</span>
                     </a>
@@ -57,7 +64,7 @@
                 @if($user?->canManageCms())
                     <a
                         href="{{ route('admin.cms.landing-page') }}"
-                        class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/25"
+                        class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-4 py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/25"
                     >
                         <span>Edit Konten Website</span>
                     </a>
@@ -69,14 +76,27 @@
     {{-- 2. Primary 4 KPI Cards --}}
     <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {{-- KK Card --}}
-        <div class="rounded-xl border border-line bg-white p-5 shadow-sm">
+        <div
+            data-reveal
+            data-reveal-delay="0"
+            class="rounded-xl border border-line bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-crimson/40 hover:shadow-md"
+        >
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-muted">Total Kepala Keluarga</span>
                 <span class="rounded bg-crimson-soft px-2 py-0.5 text-xs font-bold text-crimson">BIDUK {{ $kpi['biduk_persen'] }}%</span>
             </div>
-            <div class="mt-2 font-display text-4xl font-bold tabular-nums text-ink">{{ $kpi['total_kk'] }} KK</div>
+            <div
+                data-counter
+                data-target="{{ $kpi['total_kk'] }}"
+                data-suffix=" KK"
+                class="mt-2 font-display text-4xl font-bold tabular-nums text-ink"
+            >{{ $kpi['total_kk'] }} KK</div>
             <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface">
-                <div class="h-full rounded-full bg-crimson" style="width: {{ $kpi['biduk_persen'] }}%"></div>
+                <div
+                    data-progress="{{ $kpi['biduk_persen'] }}"
+                    class="progress-bar-animated h-full rounded-full bg-crimson"
+                    style="width: 0%"
+                ></div>
             </div>
             <p class="mt-2 text-xs text-muted">
                 BIDUK Ada: <strong class="text-ink">{{ $kpi['biduk_ada'] }}</strong> · Belum: <strong class="text-ink">{{ $kpi['biduk_belum'] }}</strong>
@@ -84,54 +104,81 @@
         </div>
 
         {{-- Total Umat Card --}}
-        <div class="rounded-xl border border-line bg-white p-5 shadow-sm">
+        <div
+            data-reveal
+            data-reveal-delay="90"
+            class="rounded-xl border border-line bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-crimson/40 hover:shadow-md"
+        >
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-muted">Total Umat Terdata</span>
                 <span class="rounded bg-gold-soft px-2 py-0.5 text-xs font-bold text-[#7A5617]">Aktif & Arsip</span>
             </div>
-            <div class="mt-2 font-display text-4xl font-bold tabular-nums text-ink">{{ $kpi['total_umat'] }} Jiwa</div>
+            <div
+                data-counter
+                data-target="{{ $kpi['total_umat'] }}"
+                data-suffix=" Jiwa"
+                class="mt-2 font-display text-4xl font-bold tabular-nums text-ink"
+            >{{ $kpi['total_umat'] }} Jiwa</div>
             <div class="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3 text-center text-xs">
                 <div>
                     <span class="block text-muted">Dewasa</span>
-                    <strong class="text-sm tabular-nums text-ink">{{ $kpi['dewasa'] }}</strong>
+                    <strong data-counter data-target="{{ $kpi['dewasa'] }}" class="text-sm tabular-nums text-ink">{{ $kpi['dewasa'] }}</strong>
                 </div>
                 <div>
                     <span class="block text-muted">Anak</span>
-                    <strong class="text-sm tabular-nums text-ink">{{ $kpi['anak'] }}</strong>
+                    <strong data-counter data-target="{{ $kpi['anak'] }}" class="text-sm tabular-nums text-ink">{{ $kpi['anak'] }}</strong>
                 </div>
                 <div>
                     <span class="block text-muted">Lansia</span>
-                    <strong class="text-sm tabular-nums text-ink">{{ $kpi['lansia'] }}</strong>
+                    <strong data-counter data-target="{{ $kpi['lansia'] }}" class="text-sm tabular-nums text-ink">{{ $kpi['lansia'] }}</strong>
                 </div>
             </div>
         </div>
 
         {{-- Sakramen Card --}}
-        <div class="rounded-xl border border-line bg-white p-5 shadow-sm">
+        <div
+            data-reveal
+            data-reveal-delay="180"
+            class="rounded-xl border border-line bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-crimson/40 hover:shadow-md"
+        >
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-muted">Sakramen Baptis & Krisma</span>
                 <span class="rounded bg-sky-50 px-2 py-0.5 text-xs font-bold text-sky-800">Sakramen</span>
             </div>
-            <div class="mt-2 font-display text-4xl font-bold tabular-nums text-ink">{{ $kpi['sudah_baptis'] }} Baptis</div>
+            <div
+                data-counter
+                data-target="{{ $kpi['sudah_baptis'] }}"
+                data-suffix=" Baptis"
+                class="mt-2 font-display text-4xl font-bold tabular-nums text-ink"
+            >{{ $kpi['sudah_baptis'] }} Baptis</div>
             <div class="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-3 text-xs">
                 <div>
                     <span class="block text-muted">Sudah Krisma</span>
-                    <strong class="text-sm tabular-nums text-emerald-700">{{ $kpi['sudah_krisma'] }} Jiwa</strong>
+                    <strong data-counter data-target="{{ $kpi['sudah_krisma'] }}" data-suffix=" Jiwa" class="text-sm tabular-nums text-emerald-700">{{ $kpi['sudah_krisma'] }} Jiwa</strong>
                 </div>
                 <div>
                     <span class="block text-muted">Belum Baptis</span>
-                    <strong class="text-sm tabular-nums text-amber-700">{{ $kpi['belum_baptis'] }} Jiwa</strong>
+                    <strong data-counter data-target="{{ $kpi['belum_baptis'] }}" data-suffix=" Jiwa" class="text-sm tabular-nums text-amber-700">{{ $kpi['belum_baptis'] }} Jiwa</strong>
                 </div>
             </div>
         </div>
 
         {{-- Saldo Kas Card --}}
-        <div class="rounded-xl border border-line bg-white p-5 shadow-sm">
+        <div
+            data-reveal
+            data-reveal-delay="270"
+            class="rounded-xl border border-line bg-white p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-crimson/40 hover:shadow-md"
+        >
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-muted">Saldo Kas Lingkungan</span>
                 <span class="rounded bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-800">Keuangan</span>
             </div>
-            <div class="mt-2 font-display text-3xl font-bold tabular-nums {{ $kpi['saldo_kas'] >= 0 ? 'text-emerald-800' : 'text-rose-700' }}">
+            <div
+                data-counter
+                data-target="{{ $kpi['saldo_kas'] }}"
+                data-prefix="Rp "
+                class="mt-2 font-display text-3xl font-bold tabular-nums {{ $kpi['saldo_kas'] >= 0 ? 'text-emerald-800' : 'text-rose-700' }}"
+            >
                 Rp {{ number_format($kpi['saldo_kas'], 0, ',', '.') }}
             </div>
             <div class="mt-4 space-y-1 border-t border-line pt-3 text-xs">
@@ -151,25 +198,37 @@
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         @php
             $mutasiCards = [
-                ['label' => 'Domisili Luar Kota', 'value' => $kpi['luar_kota_total'] . ' Jiwa', 'sub' => "L: {$kpi['luar_kota_l']} · P: {$kpi['luar_kota_p']}", 'url' => $user?->canManageUmat() ? route('admin.domisili-luar-kota.index') : null, 'badge' => 'Tugas / Kuliah', 'accent' => 'border-l-gold'],
-                ['label' => 'Umat Pindah', 'value' => $kpi['pindah_total'] . ' Jiwa', 'sub' => 'Lingkungan / Stasi / Paroki', 'url' => $user?->canManageUmat() ? route('admin.umat-pindah.index') : null, 'badge' => 'Mutasi Keluar', 'accent' => 'border-l-sky-600'],
-                ['label' => 'Umat Meninggal Dunia', 'value' => $kpi['meninggal_total'] . ' Jiwa', 'sub' => 'Periode 2018 – 2026', 'url' => $user?->canManageUmat() ? route('admin.umat-meninggal.index') : null, 'badge' => 'In Memoriam', 'accent' => 'border-l-stone-600'],
-                ['label' => 'Pindah Agama', 'value' => $kpi['pindah_agama_total'] . ' Jiwa', 'sub' => 'Tercatat dalam arsip', 'url' => $user?->canManageUmat() ? route('admin.pindah-agama.index') : null, 'badge' => 'Arsip Status', 'accent' => 'border-l-crimson'],
+                ['label' => 'Domisili Luar Kota', 'target' => $kpi['luar_kota_total'], 'sub' => "L: {$kpi['luar_kota_l']} · P: {$kpi['luar_kota_p']}", 'url' => $user?->canManageUmat() ? route('admin.domisili-luar-kota.index') : null, 'badge' => 'Tugas / Kuliah', 'accent' => 'border-l-gold'],
+                ['label' => 'Umat Pindah', 'target' => $kpi['pindah_total'], 'sub' => 'Lingkungan / Stasi / Paroki', 'url' => $user?->canManageUmat() ? route('admin.umat-pindah.index') : null, 'badge' => 'Mutasi Keluar', 'accent' => 'border-l-sky-600'],
+                ['label' => 'Umat Meninggal Dunia', 'target' => $kpi['meninggal_total'], 'sub' => 'Periode 2018 – 2026', 'url' => $user?->canManageUmat() ? route('admin.umat-meninggal.index') : null, 'badge' => 'In Memoriam', 'accent' => 'border-l-stone-600'],
+                ['label' => 'Pindah Agama', 'target' => $kpi['pindah_agama_total'], 'sub' => 'Tercatat dalam arsip', 'url' => $user?->canManageUmat() ? route('admin.pindah-agama.index') : null, 'badge' => 'Arsip Status', 'accent' => 'border-l-crimson'],
             ];
         @endphp
         @foreach($mutasiCards as $card)
-            <div class="rounded-xl border border-line border-l-4 {{ $card['accent'] }} bg-white p-5 shadow-sm flex flex-col justify-between">
+            <div
+                data-reveal
+                data-reveal-delay="{{ $loop->index * 90 }}"
+                class="group rounded-xl border border-line border-l-4 {{ $card['accent'] }} bg-white p-5 shadow-sm flex flex-col justify-between transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-md"
+            >
                 <div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-muted">{{ $card['label'] }}</span>
                         <span class="text-[11px] font-semibold text-muted">{{ $card['badge'] }}</span>
                     </div>
-                    <div class="mt-1.5 font-display text-3xl font-bold tabular-nums text-ink">{{ $card['value'] }}</div>
+                    <div
+                        data-counter
+                        data-target="{{ $card['target'] }}"
+                        data-suffix=" Jiwa"
+                        class="mt-1.5 font-display text-3xl font-bold tabular-nums text-ink"
+                    >{{ $card['target'] }} Jiwa</div>
                     <p class="mt-1 text-xs text-muted">{{ $card['sub'] }}</p>
                 </div>
                 @if($card['url'])
                     <div class="mt-3 pt-2 border-t border-line">
-                        <a href="{{ $card['url'] }}" class="text-xs font-bold text-crimson hover:underline">Buka Daftar &rarr;</a>
+                        <a href="{{ $card['url'] }}" class="inline-flex items-center gap-1 text-xs font-bold text-crimson hover:underline">
+                            <span>Buka Daftar</span>
+                            <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                        </a>
                     </div>
                 @endif
             </div>
@@ -178,7 +237,11 @@
 
     {{-- 4. Interactive Charts --}}
     <div class="grid gap-6 lg:grid-cols-12">
-        <div class="rounded-xl border border-line bg-white p-6 shadow-sm lg:col-span-5">
+        <div
+            data-reveal
+            data-reveal-delay="0"
+            class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-5"
+        >
             <h3 class="font-display text-xl font-bold text-ink">Komposisi Usia & Jenis Kelamin</h3>
             <p class="text-xs text-muted">Perbandingan jumlah Laki-laki dan Perempuan per kelompok usia</p>
             <div class="mt-4 h-64">
@@ -186,7 +249,11 @@
             </div>
         </div>
 
-        <div class="rounded-xl border border-line bg-white p-6 shadow-sm lg:col-span-3">
+        <div
+            data-reveal
+            data-reveal-delay="120"
+            class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-3"
+        >
             <h3 class="font-display text-xl font-bold text-ink">Status Sakramen</h3>
             <p class="text-xs text-muted">Proporsi Baptis Katolik & Belum Baptis</p>
             <div class="mt-4 h-64">
@@ -194,7 +261,11 @@
             </div>
         </div>
 
-        <div class="rounded-xl border border-line bg-white p-6 shadow-sm lg:col-span-4">
+        <div
+            data-reveal
+            data-reveal-delay="240"
+            class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-4"
+        >
             <h3 class="font-display text-xl font-bold text-ink">Arus Kas 6 Bulan Terakhir</h3>
             <p class="text-xs text-muted">Perbandingan Uang Masuk vs Uang Keluar (Rp)</p>
             <div class="mt-4 h-64">
@@ -207,13 +278,16 @@
     <div class="grid gap-6 lg:grid-cols-12">
         {{-- Latest Kas --}}
         @if($user?->canManageKas())
-            <div class="rounded-xl border border-line bg-white p-6 shadow-sm lg:col-span-7">
+            <div
+                data-reveal="left"
+                class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-7"
+            >
                 <div class="flex items-center justify-between border-b border-line pb-3">
                     <div>
                         <h3 class="font-display text-2xl font-bold text-ink">5 Transaksi Kas Terbaru</h3>
                         <p class="text-xs text-muted">Pencatatan terakhir uang masuk dan uang keluar</p>
                     </div>
-                    <a href="{{ route('admin.kas.index') }}" class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson hover:bg-crimson hover:text-white">
+                    <a href="{{ route('admin.kas.index') }}" class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson transition-colors hover:bg-crimson hover:text-white">
                         Lihat Semua Kas
                     </a>
                 </div>
@@ -229,7 +303,7 @@
                         </thead>
                         <tbody class="divide-y divide-line">
                             @forelse($latestKas as $tx)
-                                <tr>
+                                <tr class="transition-colors hover:bg-ground/60">
                                     <td class="py-2.5 pr-3 whitespace-nowrap text-xs font-medium text-muted">
                                         {{ $tx->tanggal?->format('d/m/Y') }}
                                     </td>
@@ -259,19 +333,22 @@
 
         {{-- Latest Domisili Luar Kota --}}
         @if($user?->canManageUmat())
-            <div class="rounded-xl border border-line bg-white p-6 shadow-sm {{ $user?->canManageKas() ? 'lg:col-span-5' : 'lg:col-span-12' }}">
+            <div
+                data-reveal="right"
+                class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md {{ $user?->canManageKas() ? 'lg:col-span-5' : 'lg:col-span-12' }}"
+            >
                 <div class="flex items-center justify-between border-b border-line pb-3">
                     <div>
                         <h3 class="font-display text-2xl font-bold text-ink">Domisili Luar Kota</h3>
                         <p class="text-xs text-muted">Umat yang sedang kuliah atau bekerja di luar kota</p>
                     </div>
-                    <a href="{{ route('admin.domisili-luar-kota.index') }}" class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson hover:bg-crimson hover:text-white">
-                        Lihat 42 Jiwa
+                    <a href="{{ route('admin.domisili-luar-kota.index') }}" class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson transition-colors hover:bg-crimson hover:text-white">
+                        Lihat {{ $kpi['luar_kota_total'] }} Jiwa
                     </a>
                 </div>
                 <ul class="mt-4 divide-y divide-line text-sm">
                     @foreach($latestLuarKota as $luar)
-                        <li class="flex items-center justify-between gap-3 py-2.5">
+                        <li class="flex items-center justify-between gap-3 rounded px-1.5 py-2.5 transition-colors hover:bg-ground/60">
                             <div>
                                 <div class="font-semibold text-ink">{{ $luar->nama }}</div>
                                 <div class="text-xs text-muted">
@@ -294,6 +371,11 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     if (!window.Chart) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const chartAnim = prefersReduced
+        ? { duration: 0 }
+        : { duration: 950, easing: 'easeOutQuart' };
 
     const usiaCtx = document.getElementById('chartUsiaGender');
     if (usiaCtx) {
@@ -319,6 +401,7 @@ document.addEventListener('DOMContentLoaded', function () {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: chartAnim,
                 plugins: { legend: { position: 'bottom' } },
                 scales: { y: { beginAtZero: true } }
             }
@@ -341,6 +424,7 @@ document.addEventListener('DOMContentLoaded', function () {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: prefersReduced ? { duration: 0 } : { duration: 1050, animateRotate: true, animateScale: true },
                 plugins: { legend: { position: 'bottom' } }
             }
         });
@@ -370,6 +454,7 @@ document.addEventListener('DOMContentLoaded', function () {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: chartAnim,
                 plugins: { legend: { position: 'bottom' } },
                 scales: { y: { beginAtZero: true } }
             }

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\KasTransaction;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class KasController extends Controller
 {
@@ -64,7 +64,7 @@ class KasController extends Controller
         ]);
 
         if ($request->hasFile('bukti_transaksi')) {
-            $data['bukti_transaksi'] = $request->file('bukti_transaksi')->store('kas-bukti', 'public');
+            $data['bukti_transaksi'] = MediaStorage::storeImage($request->file('bukti_transaksi'), 'kas-bukti');
         }
 
         $data['dicatat_oleh'] = $request->user()->id;
@@ -86,10 +86,8 @@ class KasController extends Controller
         ]);
 
         if ($request->hasFile('bukti_transaksi')) {
-            if ($kasTransaction->bukti_transaksi) {
-                Storage::disk('public')->delete($kasTransaction->bukti_transaksi);
-            }
-            $data['bukti_transaksi'] = $request->file('bukti_transaksi')->store('kas-bukti', 'public');
+            MediaStorage::delete($kasTransaction->bukti_transaksi);
+            $data['bukti_transaksi'] = MediaStorage::storeImage($request->file('bukti_transaksi'), 'kas-bukti');
         }
 
         $kasTransaction->update($data);
@@ -99,9 +97,7 @@ class KasController extends Controller
 
     public function destroy(KasTransaction $kasTransaction)
     {
-        if ($kasTransaction->bukti_transaksi) {
-            Storage::disk('public')->delete($kasTransaction->bukti_transaksi);
-        }
+        MediaStorage::delete($kasTransaction->bukti_transaksi);
 
         $kasTransaction->delete();
 

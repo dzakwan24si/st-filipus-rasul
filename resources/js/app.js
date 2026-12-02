@@ -40,17 +40,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 2. Smooth count-up numbers for live parish stats
+    // 2. Smooth count-up numbers for live parish & dashboard stats
     const counterEls = document.querySelectorAll('[data-counter]');
     if (counterEls.length > 0 && !prefersReduced && 'IntersectionObserver' in window) {
         const animateCounter = (el) => {
             const target = parseInt(el.dataset.target || '0', 10);
+            const prefix = el.dataset.prefix || '';
             const suffix = el.dataset.suffix || '';
-            if (isNaN(target) || target <= 0) {
-                el.textContent = `${target}${suffix}`;
+            if (isNaN(target) || target === 0) {
+                el.textContent = `${prefix}0${suffix}`;
                 return;
             }
-            const duration = 1200;
+            const duration = 1100;
             const startTime = performance.now();
 
             const tick = (now) => {
@@ -58,7 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const progress = Math.min(elapsed / duration, 1);
                 const eased = 1 - Math.pow(1 - progress, 3);
                 const current = Math.round(eased * target);
-                el.textContent = `${current.toLocaleString('id-ID')}${suffix}`;
+                const sign = current < 0 ? '-' : '';
+                const formatted = Math.abs(current).toLocaleString('id-ID');
+                el.textContent = `${sign}${prefix}${formatted}${suffix}`;
                 if (progress < 1) {
                     requestAnimationFrame(tick);
                 }
@@ -74,10 +77,35 @@ document.addEventListener('DOMContentLoaded', () => {
                     observer.unobserve(entry.target);
                 });
             },
-            { threshold: 0.35 }
+            { threshold: 0.25 }
         );
 
         counterEls.forEach((el) => counterObserver.observe(el));
+    }
+
+    // 2b. Animated progress bars (e.g. BIDUK completion)
+    const progressEls = document.querySelectorAll('[data-progress]');
+    if (progressEls.length > 0) {
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+            progressEls.forEach((el) => {
+                el.style.width = `${el.dataset.progress || 0}%`;
+            });
+        } else {
+            const progObserver = new IntersectionObserver(
+                (entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        const el = entry.target;
+                        requestAnimationFrame(() => {
+                            el.style.width = `${el.dataset.progress || 0}%`;
+                        });
+                        observer.unobserve(el);
+                    });
+                },
+                { threshold: 0.2 }
+            );
+            progressEls.forEach((el) => progObserver.observe(el));
+        }
     }
 
     // 3. Reading progress bar, subtle hero parallax, and scroll-spy nav highlight

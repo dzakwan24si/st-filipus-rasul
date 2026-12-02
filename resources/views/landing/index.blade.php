@@ -2,14 +2,14 @@
 
 @section('content')
 @php
-    $heroImage = !empty($settings['hero_image']) ? asset('storage/' . $settings['hero_image']) : asset('storage/cms/gereja-tampak-depan.png');
-    $aboutImage = !empty($settings['about_image']) ? asset('storage/' . $settings['about_image']) : asset('storage/cms/gereja-tampak-samping.png');
-    $pastorImage = !empty($settings['pastor_image']) ? asset('storage/' . $settings['pastor_image']) : asset('storage/cms/pastor-otto-hasugian.jpg');
+    $heroImage = \App\Support\MediaStorage::url($settings['hero_image'] ?? 'cms/gereja-tampak-depan.png');
+    $aboutImage = \App\Support\MediaStorage::url($settings['about_image'] ?? 'cms/gereja-tampak-samping.png');
+    $pastorImage = \App\Support\MediaStorage::url($settings['pastor_image'] ?? 'cms/pastor-otto-hasugian.jpg');
     $showStats = ($settings['show_public_stats'] ?? '1') === '1';
 
     $galleryCategories = $galleryItems->pluck('category')->filter()->unique()->values()->all();
     $galleryPayload = $galleryItems->values()->map(fn ($p) => [
-        'src' => asset('storage/' . $p->image),
+        'src' => \App\Support\MediaStorage::url($p->image),
         'title' => $p->title,
         'caption' => $p->caption ?? '',
         'category' => $p->category ?? 'Kegiatan',
@@ -329,7 +329,7 @@
                         @if($item->cover_image)
                             <div class="overflow-hidden">
                                 <img
-                                    src="{{ asset('storage/' . $item->cover_image) }}"
+                                    src="{{ \App\Support\MediaStorage::url($item->cover_image) }}"
                                     alt="{{ $item->title }}"
                                     width="600"
                                     height="340"
@@ -455,12 +455,12 @@
                         x-transition:enter-end="opacity-100 scale-100"
                         data-reveal="zoom"
                         data-reveal-delay="{{ ($loop->index % 3) * 100 }}"
-                        @click="openPhoto('{{ asset('storage/' . $photo->image) }}')"
+                        @click="openPhoto(@js(\App\Support\MediaStorage::url($photo->image)))"
                         class="group overflow-hidden rounded-xl border border-line bg-white text-left shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-crimson/40 hover:shadow-lg"
                     >
                         <div class="relative aspect-[16/10] overflow-hidden bg-stone-200">
                             <img
-                                src="{{ asset('storage/' . $photo->image) }}"
+                                src="{{ \App\Support\MediaStorage::url($photo->image) }}"
                                 alt="{{ $photo->title }}"
                                 width="640"
                                 height="400"

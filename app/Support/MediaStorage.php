@@ -1,0 +1,144 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+
+class MediaStorage
+{
+    /**
+     * Resolve public URL for stored image path, static public asset, external URL, or Data URI.
+     */
+    public static function url(?string $path): ?string
+    {
+        if ($path === null || $path === '') {
+            return null;
+        }
+
+        if (
+            str_starts_with($path, 'data:image/')
+            || str_starts_with($path, 'http://')
+            || str_starts_with($path, 'https://')
+        ) {
+            return $path;
+        }
+
+        $trimmed = ltrim($path, '/');
+
+        if (file_exists(public_path('images/' . $trimmed))) {
+            return asset('images/' . $trimmed);
+        }
+
+        if (file_exists(public_path($trimmed))) {
+            return asset($trimmed);
+        }
+
+        return asset('storage/' . $trimmed);
+    }
+
+    /**
+     * Store uploaded image as Base64 Data URI in database mode (e.g. Vercel)
+     * or on the public filesystem disk in standard local/VPS mode.
+     */
+    public static function storeImage(UploadedFile $file, string $directory): string
+    {
+        $driver = config('filesystems.media_storage', 'local');
+
+        if ($driver !== 'database') {
+            return $file->store($directory, 'public');
+        }
+
+        return self::encodeCompressedDataUri($file);
+    }
+
+    /**
+     * Delete a locally stored file when replaced or removed. Ignores Data URIs and seeded static assets.
+     */
+    public static function delete(?string $path, string $prefix = ''): void
+    {
+        if (
+            $path === null
+            || $path === ''
+            || str_starts_with($path, 'data:image/')
+            || str_starts_with($path, 'http://')
+            || str_starts_with($path, 'https://')
+        ) {
+            return;
+        }
+
+        if ($prefix !== '' && ! str_starts_with($path, $prefix)) {
+            return;
+        }
+
+        // Preserve shared static assets in public/images
+        if (file_exists(public_path('images/' . ltrim($path, '/')))) {
+            return;
+        }
+
+        Storage::disk('public')->delete($path);
+    }
+
+    /**
+     * Compress and resize image via PHP GD (max 1400px wide) into a Base64 Data URI
+     * so TiDB rows and page payloads stay lightweight.
+     */
+    private static function encodeCompressedDataUri(UploadedFile $file): string
+    {
+        $raw = file_get_contents($file->getRealPath());
+        $mime = $file->getMimeType() ?: 'image/jpeg';
+
+        if ($raw === false) {
+            return '';
+        }
+
+        if (! function_exists('imagecreatefromstring') || $mime === 'image/svg+xml') {
+            return 'data:' . $mime . ';base64,' . base64_encode($raw);
+        }
+
+        $src = @imagecreatefromstring($raw);
+        if (! $src) {
+            return 'data:' . $mime . ';base64,' . base64_encode($raw);
+        }
+
+        $width = imagesx($src);
+        $height = imagesy($src);
+        $maxWidth = 1400;
+
+        $target = $src;
+        if ($width > $maxWidth) {
+            $newWidth = $maxWidth;
+            $newHeight = (int) round(($height / $width) * $newWidth);
+            $resized = imagecreatetruecolor($newWidth, $newHeight);
+
+            if ($mime === 'image/png' || $mime === 'image/webp') {
+                imagealphablending($resized, false);
+                imagesavealpha($resized, true);
+            }
+
+            imagecopyresampled($resized, $src, 0, 0, 0, 0, $newWidth, $newHeight, $width, $height);
+            imagedestroy($src);
+            $target = $resized;
+        }
+
+        ob_start();
+        $outMime = 'image/jpeg';
+        if ($mime === 'image/png' && function_exists('imagewebp')) {
+            imagewebp($target, null, 82);
+            $outMime = 'image/webp';
+        } elseif ($mime === 'image/webp' && function_exists('imagewebp')) {
+            imagewebp($target, null, 82);
+            $outMime = 'image/webp';
+        } else {
+            imagejpeg($target, null, 82);
+        }
+        $encoded = ob_get_clean();
+        imagedestroy($target);
+
+        if ($encoded === false || $encoded === '') {
+            return 'data:' . $mime . ';base64,' . base64_encode($raw);
+        }
+
+        return 'data:' . $outMime . ';base64,' . base64_encode($encoded);
+    }
+}

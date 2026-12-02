@@ -32,7 +32,7 @@
             <article class="flex flex-col justify-between overflow-hidden rounded-xl border border-line bg-white shadow-sm">
                 <div>
                     @if($a->cover_image)
-                        <img src="{{ asset('storage/' . $a->cover_image) }}" alt="{{ $a->title }}" class="h-40 w-full object-cover">
+                        <img src="{{ \App\Support\MediaStorage::url($a->cover_image) }}" alt="{{ $a->title }}" class="h-40 w-full object-cover">
                     @endif
                     <div class="p-5">
                         <div class="flex items-center justify-between text-xs font-bold">
