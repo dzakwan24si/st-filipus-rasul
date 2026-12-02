@@ -19,7 +19,7 @@
         >
         <div class="absolute inset-0 bg-[#251715]/70"></div>
 
-        <div class="relative z-10 flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="relative z-10 flex flex-col gap-5 p-5 sm:gap-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div class="space-y-2">
                 <div class="hero-animate hero-delay-1 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-light">
                     <span class="inline-flex items-center gap-2 rounded bg-white/10 px-2.5 py-1">
@@ -29,10 +29,10 @@
                         </span>
                         <span>{{ $user?->role_label }}</span>
                     </span>
-                    <span>·</span>
+                    <span class="hidden sm:inline">·</span>
                     <span>{{ \Carbon\Carbon::now('Asia/Jakarta')->translatedFormat('l, d F Y') }}</span>
                 </div>
-                <h2 class="hero-animate hero-delay-2 font-display text-3xl font-bold text-white sm:text-4xl">
+                <h2 class="hero-animate hero-delay-2 font-display text-2xl font-bold text-white sm:text-4xl">
                     Selamat Datang, {{ $user?->name }}
                 </h2>
                 <p class="hero-animate hero-delay-3 max-w-2xl text-sm leading-relaxed text-[#EFEAE0]">
@@ -43,11 +43,11 @@
                 </p>
             </div>
 
-            <div class="hero-animate hero-delay-4 flex flex-wrap gap-2.5">
+            <div class="hero-animate hero-delay-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 @if($user?->canManageUmat())
                     <a
                         href="{{ route('admin.kartu-keluarga.index') }}"
-                        class="group inline-flex items-center gap-2 rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-md"
+                        class="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-md"
                     >
                         <span>Kelola KK & Umat</span>
                         <span class="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
@@ -56,7 +56,7 @@
                 @if($user?->canManageKas())
                     <a
                         href="{{ route('admin.kas.index') }}"
-                        class="group inline-flex items-center gap-2 rounded-lg border border-gold bg-gold px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#8E6727] hover:shadow-md"
+                        class="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-gold bg-gold px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#8E6727] hover:shadow-md"
                     >
                         <span>Catat Kas Masuk/Keluar</span>
                     </a>
@@ -64,7 +64,7 @@
                 @if($user?->canManageCms())
                     <a
                         href="{{ route('admin.cms.landing-page') }}"
-                        class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/15 px-4 py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/25"
+                        class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/15 px-4 py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/25"
                     >
                         <span>Edit Konten Website</span>
                     </a>
@@ -236,15 +236,15 @@
     </div>
 
     {{-- 4. Interactive Charts --}}
-    <div class="grid gap-6 lg:grid-cols-12">
+    <div class="grid gap-5 lg:grid-cols-12 lg:gap-6">
         <div
             data-reveal
             data-reveal-delay="0"
-            class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-5"
+            class="min-w-0 rounded-xl border border-line bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-6 lg:col-span-5"
         >
             <h3 class="font-display text-xl font-bold text-ink">Komposisi Usia & Jenis Kelamin</h3>
             <p class="text-xs text-muted">Perbandingan jumlah Laki-laki dan Perempuan per kelompok usia</p>
-            <div class="mt-4 h-64">
+            <div class="mt-4 h-56 sm:h-64">
                 <canvas id="chartUsiaGender"></canvas>
             </div>
         </div>
@@ -252,11 +252,11 @@
         <div
             data-reveal
             data-reveal-delay="120"
-            class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-3"
+            class="min-w-0 rounded-xl border border-line bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-6 lg:col-span-3"
         >
             <h3 class="font-display text-xl font-bold text-ink">Status Sakramen</h3>
             <p class="text-xs text-muted">Proporsi Baptis Katolik & Belum Baptis</p>
-            <div class="mt-4 h-64">
+            <div class="mt-4 h-56 sm:h-64">
                 <canvas id="chartSakramen"></canvas>
             </div>
         </div>
@@ -264,30 +264,30 @@
         <div
             data-reveal
             data-reveal-delay="240"
-            class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-4"
+            class="min-w-0 rounded-xl border border-line bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-6 lg:col-span-4"
         >
             <h3 class="font-display text-xl font-bold text-ink">Arus Kas 6 Bulan Terakhir</h3>
             <p class="text-xs text-muted">Perbandingan Uang Masuk vs Uang Keluar (Rp)</p>
-            <div class="mt-4 h-64">
+            <div class="mt-4 h-56 sm:h-64">
                 <canvas id="chartArusKas"></canvas>
             </div>
         </div>
     </div>
 
     {{-- 5. Bottom Recent Lists --}}
-    <div class="grid gap-6 lg:grid-cols-12">
+    <div class="grid gap-5 lg:grid-cols-12 lg:gap-6">
         {{-- Latest Kas --}}
         @if($user?->canManageKas())
             <div
                 data-reveal="left"
-                class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md lg:col-span-7"
+                class="min-w-0 rounded-xl border border-line bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-6 lg:col-span-7"
             >
-                <div class="flex items-center justify-between border-b border-line pb-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
                     <div>
-                        <h3 class="font-display text-2xl font-bold text-ink">5 Transaksi Kas Terbaru</h3>
+                        <h3 class="font-display text-xl font-bold text-ink sm:text-2xl">5 Transaksi Kas Terbaru</h3>
                         <p class="text-xs text-muted">Pencatatan terakhir uang masuk dan uang keluar</p>
                     </div>
-                    <a href="{{ route('admin.kas.index') }}" class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson transition-colors hover:bg-crimson hover:text-white">
+                    <a href="{{ route('admin.kas.index') }}" class="min-h-[36px] inline-flex items-center rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson transition-colors hover:bg-crimson hover:text-white">
                         Lihat Semua Kas
                     </a>
                 </div>
@@ -335,21 +335,21 @@
         @if($user?->canManageUmat())
             <div
                 data-reveal="right"
-                class="rounded-xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md {{ $user?->canManageKas() ? 'lg:col-span-5' : 'lg:col-span-12' }}"
+                class="min-w-0 rounded-xl border border-line bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-6 {{ $user?->canManageKas() ? 'lg:col-span-5' : 'lg:col-span-12' }}"
             >
-                <div class="flex items-center justify-between border-b border-line pb-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
                     <div>
-                        <h3 class="font-display text-2xl font-bold text-ink">Domisili Luar Kota</h3>
+                        <h3 class="font-display text-xl font-bold text-ink sm:text-2xl">Domisili Luar Kota</h3>
                         <p class="text-xs text-muted">Umat yang sedang kuliah atau bekerja di luar kota</p>
                     </div>
-                    <a href="{{ route('admin.domisili-luar-kota.index') }}" class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson transition-colors hover:bg-crimson hover:text-white">
+                    <a href="{{ route('admin.domisili-luar-kota.index') }}" class="inline-flex min-h-[36px] items-center rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-crimson transition-colors hover:bg-crimson hover:text-white">
                         Lihat {{ $kpi['luar_kota_total'] }} Jiwa
                     </a>
                 </div>
                 <ul class="mt-4 divide-y divide-line text-sm">
                     @foreach($latestLuarKota as $luar)
-                        <li class="flex items-center justify-between gap-3 rounded px-1.5 py-2.5 transition-colors hover:bg-ground/60">
-                            <div>
+                        <li class="flex flex-wrap items-center justify-between gap-2 rounded px-1.5 py-2.5 transition-colors hover:bg-ground/60">
+                            <div class="min-w-0">
                                 <div class="font-semibold text-ink">{{ $luar->nama }}</div>
                                 <div class="text-xs text-muted">
                                     KK: {{ $luar->kartuKeluarga?->nama_kepala_keluarga ?? '-' }}

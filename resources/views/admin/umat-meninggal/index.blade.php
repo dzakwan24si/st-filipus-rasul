@@ -33,25 +33,27 @@
     @keydown.escape.window="showCreate = false; editItem = null"
     class="space-y-6"
 >
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 shadow-sm">
+    <div class="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div>
             <div class="text-xs font-bold uppercase text-muted">Total Tercatat</div>
-            <div class="font-display text-3xl font-bold tabular-nums text-ink">{{ $records->total() }} Jiwa</div>
+            <div class="font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl">{{ $records->total() }} Jiwa</div>
         </div>
-        <button type="button" @click="showCreate = true" class="rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark">
+        <button type="button" @click="showCreate = true" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark sm:w-auto">
             + Catat Umat Meninggal
         </button>
     </div>
 
-    <form method="GET" action="{{ route('admin.umat-meninggal.index') }}" class="flex flex-wrap gap-3 rounded-xl border border-line bg-white p-4 shadow-sm">
-        <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="Cari nama atau tempat pemakaman…" class="flex-1 rounded-lg border border-line bg-ground/40 px-3.5 py-2 text-sm">
-        <select name="tahun" class="rounded-lg border border-line bg-ground/40 px-3.5 py-2 text-sm">
-            <option value="">Semua Tahun</option>
-            @foreach($years as $y)
-                <option value="{{ $y }}" @selected($filters['tahun'] == $y)>{{ $y }}</option>
-            @endforeach
-        </select>
-        <button type="submit" class="rounded-lg bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-crimson">Filter</button>
+    <form method="GET" action="{{ route('admin.umat-meninggal.index') }}" class="flex flex-col gap-2.5 rounded-xl border border-line bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+        <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="Cari nama atau tempat pemakaman…" class="min-w-0 flex-1 rounded-lg border border-line bg-ground/40 px-3.5 py-2.5 text-sm">
+        <div class="flex gap-2">
+            <select name="tahun" class="flex-1 rounded-lg border border-line bg-ground/40 px-3.5 py-2.5 text-sm sm:flex-none">
+                <option value="">Semua Tahun</option>
+                @foreach($years as $y)
+                    <option value="{{ $y }}" @selected($filters['tahun'] == $y)>{{ $y }}</option>
+                @endforeach
+            </select>
+            <button type="submit" class="min-h-[44px] shrink-0 rounded-lg bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-crimson">Filter</button>
+        </div>
     </form>
 
     <div class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">

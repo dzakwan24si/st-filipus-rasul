@@ -37,7 +37,8 @@
         {{-- Sidebar --}}
         <aside
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-            class="fixed inset-y-0 left-0 z-50 flex w-72 shrink-0 flex-col bg-[#251715] text-[#EFEAE0] transition-transform duration-200 lg:static lg:translate-x-0"
+            style="overscroll-behavior: contain;"
+            class="fixed inset-y-0 left-0 z-50 flex w-[82vw] max-w-72 shrink-0 flex-col bg-[#251715] text-[#EFEAE0] transition-transform duration-200 lg:static lg:w-72 lg:translate-x-0"
         >
             {{-- Sidebar Brand --}}
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
@@ -64,7 +65,7 @@
                     type="button"
                     @click="sidebarOpen = false"
                     aria-label="Tutup menu"
-                    class="rounded-md p-1.5 text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
+                    class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-md p-1.5 text-white/80 hover:bg-white/10 hover:text-white lg:hidden"
                 >
                     ✕
                 </button>
@@ -180,41 +181,46 @@
         <div class="flex min-w-0 flex-1 flex-col">
             {{-- Topbar --}}
             <header class="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
-                <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
-                    <div class="flex items-center gap-3">
+                <div class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
+                    <div class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                         <button
                             type="button"
                             @click="sidebarOpen = true"
                             aria-label="Buka menu navigasi"
-                            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-ground text-ink lg:hidden"
+                            class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-ground px-2.5 text-xs font-bold text-ink transition-colors hover:bg-surface lg:hidden"
                         >
-                            ☰
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                            <span>Menu</span>
                         </button>
-                        <div>
-                            <h1 class="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
+                        <div class="min-w-0 flex-1">
+                            <h1 class="truncate font-display text-lg font-bold leading-tight text-ink sm:text-2xl lg:text-3xl">
                                 @yield('page_title', 'Dashboard Pengurus')
                             </h1>
                             @hasSection('page_subtitle')
-                                <p class="text-xs text-muted sm:text-sm">@yield('page_subtitle')</p>
+                                <p class="hidden truncate text-xs text-muted sm:block sm:text-sm">@yield('page_subtitle')</p>
                             @endif
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
                         <a
                             href="{{ route('landing.index') }}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 rounded-lg border border-gold/60 bg-gold-soft px-3.5 py-2 text-sm font-semibold text-[#6F4F18] transition-colors hover:bg-gold hover:text-white"
+                            title="Lihat Website Publik"
+                            class="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-gold/60 bg-gold-soft px-2.5 py-2 text-xs font-semibold text-[#6F4F18] transition-colors hover:bg-gold hover:text-white sm:px-3.5 sm:text-sm"
                         >
-                            <span>Lihat Website Publik</span>
+                            <span class="sm:hidden">Web</span>
+                            <span class="hidden sm:inline">Lihat Website Publik</span>
                         </a>
 
                         <form method="POST" action="{{ route('admin.logout') }}">
                             @csrf
                             <button
                                 type="submit"
-                                class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-crimson hover:bg-crimson-soft hover:text-crimson"
+                                class="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-white px-2.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-crimson hover:bg-crimson-soft hover:text-crimson sm:px-3.5 sm:text-sm"
                             >
                                 <span>Keluar</span>
                             </button>
@@ -224,7 +230,7 @@
             </header>
 
             {{-- Content --}}
-            <main class="flex-1 p-4 sm:p-8">
+            <main class="min-w-0 flex-1 p-3.5 sm:p-6 lg:p-8">
                 @if(session('success'))
                     <div
                         x-data="{ show: true }"

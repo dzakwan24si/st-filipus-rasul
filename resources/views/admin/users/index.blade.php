@@ -16,9 +16,9 @@
     @keydown.escape.window="showCreate = false; editItem = null"
     class="space-y-6"
 >
-    <div class="flex items-center justify-between rounded-xl border border-line bg-white p-5 shadow-sm">
+    <div class="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div class="text-sm text-muted">Total <strong class="text-ink">{{ $users->count() }}</strong> akun pengurus terdaftar.</div>
-        <button type="button" @click="showCreate = true" class="rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white hover:bg-crimson-dark">
+        <button type="button" @click="showCreate = true" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white hover:bg-crimson-dark sm:w-auto">
             + Tambah Akun Pengurus
         </button>
     </div>

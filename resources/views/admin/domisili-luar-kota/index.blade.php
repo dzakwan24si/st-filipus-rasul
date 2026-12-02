@@ -20,35 +20,37 @@
     @keydown.escape.window="showCreate = false; editItem = null"
     class="space-y-6"
 >
-    <div class="flex flex-col gap-4 rounded-xl border border-line bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex flex-wrap gap-6">
+    <div class="flex flex-col gap-4 rounded-xl border border-line bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div class="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:gap-6">
             <div>
-                <div class="text-xs font-bold uppercase text-muted">Total Luar Kota</div>
-                <div class="font-display text-3xl font-bold tabular-nums text-crimson">{{ $summary['total'] }} Jiwa</div>
+                <div class="text-[11px] font-bold uppercase text-muted sm:text-xs">Total Luar Kota</div>
+                <div class="font-display text-2xl font-bold tabular-nums text-crimson sm:text-3xl">{{ $summary['total'] }} Jiwa</div>
             </div>
-            <div class="border-l border-line pl-6">
-                <div class="text-xs font-bold uppercase text-muted">Laki-laki</div>
-                <div class="font-display text-3xl font-bold tabular-nums text-ink">{{ $summary['l'] }}</div>
+            <div class="border-l border-line pl-3 sm:pl-6">
+                <div class="text-[11px] font-bold uppercase text-muted sm:text-xs">Laki-laki</div>
+                <div class="font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl">{{ $summary['l'] }}</div>
             </div>
-            <div class="border-l border-line pl-6">
-                <div class="text-xs font-bold uppercase text-muted">Perempuan</div>
-                <div class="font-display text-3xl font-bold tabular-nums text-ink">{{ $summary['p'] }}</div>
+            <div class="border-l border-line pl-3 sm:pl-6">
+                <div class="text-[11px] font-bold uppercase text-muted sm:text-xs">Perempuan</div>
+                <div class="font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl">{{ $summary['p'] }}</div>
             </div>
         </div>
 
-        <button type="button" @click="showCreate = true" class="rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark">
+        <button type="button" @click="showCreate = true" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark sm:w-auto">
             + Tambah Umat Luar Kota
         </button>
     </div>
 
-    <form method="GET" action="{{ route('admin.domisili-luar-kota.index') }}" class="flex flex-wrap gap-3 rounded-xl border border-line bg-white p-4 shadow-sm">
-        <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="Cari nama atau keterangan luar kota…" class="flex-1 rounded-lg border border-line bg-ground/40 px-3.5 py-2 text-sm">
-        <select name="jk" class="rounded-lg border border-line bg-ground/40 px-3.5 py-2 text-sm">
-            <option value="">Semua L/P</option>
-            <option value="L" @selected($filters['jk'] === 'L')>Laki-laki</option>
-            <option value="P" @selected($filters['jk'] === 'P')>Perempuan</option>
-        </select>
-        <button type="submit" class="rounded-lg bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-crimson">Filter</button>
+    <form method="GET" action="{{ route('admin.domisili-luar-kota.index') }}" class="flex flex-col gap-2.5 rounded-xl border border-line bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+        <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="Cari nama atau keterangan luar kota…" class="min-w-0 flex-1 rounded-lg border border-line bg-ground/40 px-3.5 py-2.5 text-sm">
+        <div class="flex gap-2">
+            <select name="jk" class="flex-1 rounded-lg border border-line bg-ground/40 px-3.5 py-2.5 text-sm sm:flex-none">
+                <option value="">Semua L/P</option>
+                <option value="L" @selected($filters['jk'] === 'L')>Laki-laki</option>
+                <option value="P" @selected($filters['jk'] === 'P')>Perempuan</option>
+            </select>
+            <button type="submit" class="min-h-[44px] shrink-0 rounded-lg bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-crimson">Filter</button>
+        </div>
     </form>
 
     <div class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">

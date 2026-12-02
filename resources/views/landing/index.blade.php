@@ -29,31 +29,31 @@
         <div class="absolute inset-0 bg-[#1F1715]/60"></div>
     </div>
 
-    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-        <div class="max-w-3xl space-y-6">
-            <div class="hero-animate hero-delay-1 inline-block border-l-4 border-gold pl-3 text-xs font-bold uppercase tracking-widest text-gold-light">
+    <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
+        <div class="max-w-3xl space-y-5 sm:space-y-6">
+            <div class="hero-animate hero-delay-1 inline-block border-l-4 border-gold pl-3 text-[11px] font-bold uppercase tracking-widest text-gold-light sm:text-xs">
                 {{ $settings['hero_badge'] ?? 'Kuasi Paroki Pasir Putih · Keuskupan Padang' }}
             </div>
 
-            <h1 class="hero-animate hero-delay-2 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 class="hero-animate hero-delay-2 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
                 {{ $settings['hero_title'] ?? 'Gereja Katolik Kristus Raja Semesta Alam Pasir Putih' }}
             </h1>
 
-            <p class="hero-animate hero-delay-3 max-w-2xl text-base leading-relaxed text-[#EFEAE0] sm:text-lg">
+            <p class="hero-animate hero-delay-3 max-w-2xl text-sm leading-relaxed text-[#EFEAE0] sm:text-lg">
                 {{ $settings['hero_subtitle'] ?? 'Portal informasi umat, jadwal pelayanan ekaristi, galeri kegiatan, dan arsip pastoral Lingkungan St. Filipus Rasul.' }}
             </p>
 
-            <div class="hero-animate hero-delay-4 flex flex-wrap items-center gap-3 pt-2">
+            <div class="hero-animate hero-delay-4 flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                     href="#jadwal"
-                    class="group inline-flex items-center gap-2 rounded-lg bg-crimson px-6 py-3.5 text-sm font-bold text-white shadow-md transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-lg"
+                    class="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-crimson px-6 py-3 text-sm font-bold text-white shadow-md transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-lg sm:w-auto"
                 >
                     <span>{{ $settings['hero_cta_text'] ?? 'Lihat Jadwal Misa' }}</span>
                     <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
                 </a>
                 <a
                     href="#profil"
-                    class="inline-flex items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/20"
+                    class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
                 >
                     <span>{{ $settings['hero_cta_secondary_text'] ?? 'Profil & Sejarah Gereja' }}</span>
                 </a>
@@ -65,48 +65,48 @@
 {{-- 2. STATISTIK LINGKUNGAN (LIVE ANIMATED COUNTERS) --}}
 @if($showStats)
     <section class="border-b border-line bg-white">
-        <div class="mx-auto max-w-6xl px-4 py-9 sm:px-6">
-            <div class="grid grid-cols-2 gap-6 divide-line sm:grid-cols-5 sm:divide-x">
-                <div data-reveal data-reveal-delay="0" class="sm:pr-4">
-                    <div class="text-xs font-bold uppercase tracking-wider text-muted">Kepala Keluarga</div>
+        <div class="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-line">
+                <div data-reveal data-reveal-delay="0" class="rounded-lg border border-line/70 bg-ground/40 p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pr-5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">Kepala Keluarga</div>
                     <div
                         data-counter
                         data-target="{{ $stats['total_kk'] }}"
                         data-suffix=" KK"
-                        class="mt-1 font-display text-3xl font-bold tabular-nums text-crimson sm:text-4xl"
+                        class="mt-1 font-display text-2xl font-bold tabular-nums text-crimson sm:text-3xl lg:text-4xl"
                     >{{ $stats['total_kk'] }} KK</div>
                 </div>
-                <div data-reveal data-reveal-delay="80" class="sm:px-6">
-                    <div class="text-xs font-bold uppercase tracking-wider text-muted">Total Jiwa</div>
+                <div data-reveal data-reveal-delay="80" class="rounded-lg border border-line/70 bg-ground/40 p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:px-6">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">Total Jiwa</div>
                     <div
                         data-counter
                         data-target="{{ $stats['total_umat'] }}"
                         data-suffix=" Jiwa"
-                        class="mt-1 font-display text-3xl font-bold tabular-nums text-ink sm:text-4xl"
+                        class="mt-1 font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl lg:text-4xl"
                     >{{ $stats['total_umat'] }} Jiwa</div>
                 </div>
-                <div data-reveal data-reveal-delay="160" class="sm:px-6">
-                    <div class="text-xs font-bold uppercase tracking-wider text-muted">Umat Dewasa</div>
+                <div data-reveal data-reveal-delay="160" class="rounded-lg border border-line/70 bg-ground/40 p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:px-6">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">Umat Dewasa</div>
                     <div
                         data-counter
                         data-target="{{ $stats['dewasa'] }}"
-                        class="mt-1 font-display text-3xl font-bold tabular-nums text-ink sm:text-4xl"
+                        class="mt-1 font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl lg:text-4xl"
                     >{{ $stats['dewasa'] }}</div>
                 </div>
-                <div data-reveal data-reveal-delay="240" class="sm:px-6">
-                    <div class="text-xs font-bold uppercase tracking-wider text-muted">Anak-anak</div>
+                <div data-reveal data-reveal-delay="240" class="rounded-lg border border-line/70 bg-ground/40 p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:px-6">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">Anak-anak</div>
                     <div
                         data-counter
                         data-target="{{ $stats['anak'] }}"
-                        class="mt-1 font-display text-3xl font-bold tabular-nums text-ink sm:text-4xl"
+                        class="mt-1 font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl lg:text-4xl"
                     >{{ $stats['anak'] }}</div>
                 </div>
-                <div data-reveal data-reveal-delay="320" class="sm:pl-6">
-                    <div class="text-xs font-bold uppercase tracking-wider text-muted">Lansia</div>
+                <div data-reveal data-reveal-delay="320" class="col-span-2 rounded-lg border border-line/70 bg-ground/40 p-3.5 sm:col-span-1 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pl-6">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">Lansia</div>
                     <div
                         data-counter
                         data-target="{{ $stats['lansia'] }}"
-                        class="mt-1 font-display text-3xl font-bold tabular-nums text-ink sm:text-4xl"
+                        class="mt-1 font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl lg:text-4xl"
                     >{{ $stats['lansia'] }}</div>
                 </div>
             </div>
@@ -115,9 +115,9 @@
 @endif
 
 {{-- 3. PROFIL, SEJARAH & PASTOR --}}
-<section id="profil" class="py-16 sm:py-20">
+<section id="profil" class="py-12 sm:py-16 lg:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid items-start gap-12 lg:grid-cols-12">
+        <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div data-reveal="left" class="space-y-6 lg:col-span-7">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-widest text-crimson">
@@ -182,20 +182,20 @@
                 <div
                     data-reveal="right"
                     data-reveal-delay="160"
-                    class="rounded-xl border border-gold/45 bg-white p-6 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-md"
+                    class="rounded-xl border border-gold/45 bg-white p-5 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6"
                 >
-                    <div class="flex items-start gap-4">
+                    <div class="flex items-start gap-3.5 sm:gap-4">
                         <img
                             src="{{ $pastorImage }}"
                             alt="{{ $settings['pastor_name'] ?? 'P. Otto Procesus Hasugian, Pr.' }}"
                             width="160"
                             height="200"
                             loading="lazy"
-                            class="h-24 w-20 shrink-0 rounded-lg border border-line object-cover object-top"
+                            class="h-20 w-16 shrink-0 rounded-lg border border-line object-cover object-top sm:h-24 sm:w-20"
                         >
-                        <div>
+                        <div class="min-w-0">
                             <div class="text-xs font-bold uppercase tracking-wider text-gold">Gembala Umat</div>
-                            <h3 class="font-display text-2xl font-bold text-ink">
+                            <h3 class="font-display text-xl font-bold leading-snug text-ink sm:text-2xl">
                                 {{ $settings['pastor_name'] ?? 'P. Otto Procesus Hasugian, Pr.' }}
                             </h3>
                             <p class="text-xs font-medium text-muted">
@@ -215,19 +215,19 @@
 </section>
 
 {{-- 4. JADWAL MISA & KEGIATAN --}}
-<section id="jadwal" class="border-y border-line bg-surface py-16 sm:py-20">
+<section id="jadwal" class="border-y border-line bg-surface py-12 sm:py-16 lg:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div data-reveal class="max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-widest text-crimson">Pelayanan Liturgi & Lingkungan</p>
             <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
                 Jadwal Misa & Kegiatan Umat
             </h2>
-            <p class="mt-2 text-base text-muted">
+            <p class="mt-2 text-sm text-muted sm:text-base">
                 Informasi waktu Perayaan Ekaristi mingguan, misa harian, dan kegiatan pembinaan iman di Lingkungan St. Filipus Rasul.
             </p>
         </div>
 
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div class="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             @forelse($schedules as $schedule)
                 <article
                     data-reveal
@@ -300,10 +300,10 @@
         @keydown.escape.window="activeIndex = null"
         @keydown.arrow-left.window="if (activeIndex !== null) prevPhoto()"
         @keydown.arrow-right.window="if (activeIndex !== null) nextPhoto()"
-        class="py-16 sm:py-20"
+        class="py-12 sm:py-16 lg:py-20"
     >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div data-reveal class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div data-reveal class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div class="max-w-2xl">
                     <p class="text-xs font-bold uppercase tracking-widest text-crimson">Dokumentasi</p>
                     <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
@@ -317,7 +317,7 @@
                             type="button"
                             @click="activeCategory = 'Semua'; activeIndex = null"
                             :class="activeCategory === 'Semua' ? 'bg-crimson text-white border-crimson shadow-sm' : 'bg-white text-ink border-line hover:border-crimson/50'"
-                            class="rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors"
+                            class="min-h-[40px] rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors"
                         >
                             Semua ({{ count($galleryPayload) }})
                         </button>
@@ -326,7 +326,7 @@
                                 type="button"
                                 @click="activeCategory = @js($cat); activeIndex = null"
                                 :class="activeCategory === @js($cat) ? 'bg-crimson text-white border-crimson shadow-sm' : 'bg-white text-ink border-line hover:border-crimson/50'"
-                                class="rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors"
+                                class="min-h-[40px] rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors"
                             >
                                 {{ $cat }}
                             </button>
@@ -335,7 +335,7 @@
                 @endif
             </div>
 
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                 @foreach($galleryItems as $photo)
                     <button
                         type="button"
@@ -393,33 +393,33 @@
             @click.self="activeIndex = null"
         >
             <template x-if="activeIndex !== null && filteredPhotos[activeIndex]">
-                <div class="relative max-h-[92vh] w-full max-w-4xl overflow-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-5">
-                    <div class="mb-3 flex items-center justify-between gap-3">
+                <div class="relative max-h-[92vh] w-full max-w-4xl overflow-auto rounded-2xl bg-white p-3.5 shadow-2xl sm:p-5">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <span class="rounded bg-crimson-soft px-2.5 py-1 text-xs font-bold text-crimson tabular-nums" x-text="(activeIndex + 1) + ' / ' + filteredPhotos.length + ' · ' + filteredPhotos[activeIndex].category"></span>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                             <button
                                 type="button"
                                 @click="prevPhoto()"
                                 aria-label="Foto sebelumnya"
-                                class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-surface"
+                                class="min-h-[40px] rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-surface"
                             >
-                                &larr; Sebelumnya
+                                &larr; <span class="hidden sm:inline">Sebelumnya</span>
                             </button>
                             <button
                                 type="button"
                                 @click="nextPhoto()"
                                 aria-label="Foto berikutnya"
-                                class="rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-surface"
+                                class="min-h-[40px] rounded-lg border border-line bg-ground px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-surface"
                             >
-                                Berikutnya &rarr;
+                                <span class="hidden sm:inline">Berikutnya</span> &rarr;
                             </button>
                             <button
                                 type="button"
                                 @click="activeIndex = null"
                                 aria-label="Tutup pratinjau foto"
-                                class="rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-crimson"
+                                class="min-h-[40px] rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-crimson"
                             >
-                                Tutup (Esc)
+                                Tutup
                             </button>
                         </div>
                     </div>
@@ -441,10 +441,10 @@
 @endif
 
 {{-- 7. LOKASI & KONTAK --}}
-<section id="lokasi" class="border-t border-line bg-white py-16 sm:py-20">
+<section id="lokasi" class="border-t border-line bg-white py-12 sm:py-16 lg:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid gap-10 lg:grid-cols-12">
-            <div data-reveal="left" class="space-y-6 lg:col-span-5">
+        <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div data-reveal="left" class="space-y-5 lg:col-span-5 lg:space-y-6">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-widest text-crimson">Kunjungi Kami</p>
                     <h2 class="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">
@@ -452,18 +452,18 @@
                     </h2>
                 </div>
 
-                <dl class="space-y-4 text-sm">
+                <dl class="space-y-3.5 text-sm sm:space-y-4">
                     <div class="rounded-lg border border-line bg-ground p-4 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-crimson/40">
                         <dt class="text-xs font-bold uppercase tracking-wider text-muted">Alamat Gereja</dt>
-                        <dd class="mt-1 font-semibold text-ink">{{ $settings['contact_address'] ?? '-' }}</dd>
+                        <dd class="mt-1 break-words font-semibold text-ink">{{ $settings['contact_address'] ?? '-' }}</dd>
                     </div>
                     <div class="rounded-lg border border-line bg-ground p-4 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-crimson/40">
                         <dt class="text-xs font-bold uppercase tracking-wider text-muted">Pelayanan Sekretariat</dt>
-                        <dd class="mt-1 font-semibold text-ink">{{ $settings['secretariat_hours'] ?? '-' }}</dd>
+                        <dd class="mt-1 break-words font-semibold text-ink">{{ $settings['secretariat_hours'] ?? '-' }}</dd>
                     </div>
                     <div class="rounded-lg border border-line bg-ground p-4 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-crimson/40">
                         <dt class="text-xs font-bold uppercase tracking-wider text-muted">Kontak & Email</dt>
-                        <dd class="mt-1 space-y-1 text-ink">
+                        <dd class="mt-1 space-y-1 break-words text-ink">
                             <div>Telp: <strong>{{ $settings['contact_phone'] ?? '-' }}</strong></div>
                             @if(!empty($settings['contact_email']))
                                 <div>Email: <strong>{{ $settings['contact_email'] }}</strong></div>
@@ -477,7 +477,7 @@
                         href="{{ $settings['maps_link_url'] }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="group inline-flex items-center gap-2 rounded-lg bg-crimson px-5 py-3 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-md"
+                        class="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-crimson px-5 py-3 text-sm font-bold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-md sm:w-auto"
                     >
                         <span>Buka Petunjuk Arah di Google Maps</span>
                         <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
@@ -491,7 +491,7 @@
                         <iframe
                             src="{{ $settings['maps_embed_url'] }}"
                             title="Peta Lokasi Gereja Katolik Kristus Raja Semesta Alam Pasir Putih"
-                            class="h-[380px] w-full border-0"
+                            class="h-[280px] w-full border-0 sm:h-[380px]"
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"
                             allowfullscreen

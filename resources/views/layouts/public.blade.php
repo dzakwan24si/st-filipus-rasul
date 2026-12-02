@@ -36,37 +36,37 @@
         </div>
 
         <div
-            :class="scrolled ? 'py-2.5' : 'py-3.5'"
-            class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 transition-[padding] duration-300 sm:px-6"
+            :class="scrolled ? 'py-2 sm:py-2.5' : 'py-2.5 sm:py-3.5'"
+            class="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-3.5 transition-[padding] duration-300 sm:gap-4 sm:px-6"
         >
-            <a href="{{ route('landing.index') }}" class="flex items-center gap-3 group">
-                <span class="flex items-center gap-1.5 shrink-0">
+            <a href="{{ route('landing.index') }}" class="group flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+                <span class="flex shrink-0 items-center gap-1 sm:gap-1.5">
                     <img
                         src="{{ asset('images/Logo%20Kuasi%20Paroki.png') }}"
                         alt="Logo Kuasi Paroki Kristus Raja Semesta Alam Pasir Putih"
                         width="44"
                         height="44"
-                        class="h-11 w-11 rounded-full bg-white object-contain p-0.5 ring-1 ring-line shadow-sm transition-transform duration-300 group-hover:scale-105"
+                        class="h-8 w-8 rounded-full bg-white object-contain p-0.5 ring-1 ring-line shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
                     >
                     <img
                         src="{{ asset('images/Logo.png') }}"
                         alt="Logo Lingkungan St. Filipus Rasul"
                         width="44"
                         height="44"
-                        class="h-11 w-11 rounded-full object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
+                        class="h-8 w-8 rounded-full object-contain shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
                     >
                 </span>
-                <span class="leading-tight">
-                    <span class="block font-display text-xl font-bold tracking-tight text-ink">
+                <span class="min-w-0 flex-1 leading-tight">
+                    <span class="block truncate font-display text-base font-bold tracking-tight text-ink sm:text-xl">
                         {{ $settings['site_name'] ?? 'Lingkungan St. Filipus Rasul' }}
                     </span>
-                    <span class="block text-xs font-medium text-crimson">
+                    <span class="block truncate text-[11px] font-medium text-crimson sm:text-xs">
                         {{ $settings['parish_name'] ?? 'Kuasi Paroki Kristus Raja Semesta Alam Pasir Putih' }}
                     </span>
                 </span>
             </a>
 
-            <nav aria-label="Navigasi Utama" class="hidden items-center gap-6 text-sm font-semibold text-ink lg:flex">
+            <nav aria-label="Navigasi Utama" class="hidden shrink-0 items-center gap-6 text-sm font-semibold text-ink lg:flex">
                 <a href="{{ route('landing.index') }}#beranda" data-nav-section="beranda" class="nav-link-editorial transition-colors hover:text-crimson">Beranda</a>
                 <a href="{{ route('landing.index') }}#profil" data-nav-section="profil" class="nav-link-editorial transition-colors hover:text-crimson">Profil</a>
                 <a href="{{ route('landing.index') }}#jadwal" data-nav-section="jadwal" class="nav-link-editorial transition-colors hover:text-crimson">Jadwal Misa</a>
@@ -74,12 +74,12 @@
                 <a href="{{ route('landing.index') }}#lokasi" data-nav-section="lokasi" class="nav-link-editorial transition-colors hover:text-crimson">Lokasi</a>
             </nav>
 
-            <div class="flex items-center gap-3">
+            <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                 <a
                     href="{{ url('/admin') }}"
-                    class="inline-flex items-center gap-2 rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-md"
+                    class="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-crimson-dark hover:shadow-md md:inline-flex"
                 >
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                     </svg>
                     <span>Masuk Pengurus</span>
@@ -90,7 +90,7 @@
                     @click="mobileOpen = !mobileOpen"
                     :aria-expanded="mobileOpen.toString()"
                     aria-label="Buka menu navigasi"
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink transition-colors hover:bg-surface lg:hidden"
+                    class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-3 text-xs font-bold text-ink transition-colors hover:bg-surface active:bg-surface lg:hidden"
                 >
                     <svg x-show="!mobileOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -98,6 +98,7 @@
                     <svg x-show="mobileOpen" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
+                    <span x-text="mobileOpen ? 'Tutup' : 'Menu'">Menu</span>
                 </button>
             </div>
         </div>
@@ -112,14 +113,26 @@
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 -translate-y-2"
             @click.outside="mobileOpen = false"
+            style="overscroll-behavior: contain;"
             class="border-t border-line bg-white px-4 py-4 shadow-lg lg:hidden"
         >
-            <nav aria-label="Navigasi Seluler" class="flex flex-col gap-3 text-base font-semibold">
-                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#beranda" class="py-1 transition-colors hover:text-crimson">Beranda</a>
-                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#profil" class="py-1 transition-colors hover:text-crimson">Profil & Sejarah</a>
-                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#jadwal" class="py-1 transition-colors hover:text-crimson">Jadwal Misa & Kegiatan</a>
-                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#galeri" class="py-1 transition-colors hover:text-crimson">Galeri Foto</a>
-                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#lokasi" class="py-1 transition-colors hover:text-crimson">Lokasi & Kontak</a>
+            <nav aria-label="Navigasi Seluler" class="flex flex-col gap-1 text-base font-semibold">
+                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#beranda" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 transition-colors hover:bg-surface hover:text-crimson">Beranda</a>
+                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#profil" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 transition-colors hover:bg-surface hover:text-crimson">Profil & Sejarah</a>
+                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#jadwal" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 transition-colors hover:bg-surface hover:text-crimson">Jadwal Misa & Kegiatan</a>
+                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#galeri" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 transition-colors hover:bg-surface hover:text-crimson">Galeri Foto</a>
+                <a @click="mobileOpen = false" href="{{ route('landing.index') }}#lokasi" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 transition-colors hover:bg-surface hover:text-crimson">Lokasi & Kontak</a>
+                <div class="mt-2 border-t border-line pt-3 md:hidden">
+                    <a
+                        href="{{ url('/admin') }}"
+                        class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-crimson-dark"
+                    >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <span>Masuk Pengurus</span>
+                    </a>
+                </div>
             </nav>
         </div>
     </header>

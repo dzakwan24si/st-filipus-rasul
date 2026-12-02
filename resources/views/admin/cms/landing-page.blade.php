@@ -7,13 +7,13 @@
 @section('content')
 <div x-data="{ tab: 'hero' }" class="space-y-6">
     {{-- Tabs Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white p-4 shadow-sm">
-        <div class="flex flex-wrap gap-2">
+    <div class="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div class="grid gap-2 sm:flex sm:flex-wrap">
             <button
                 type="button"
                 @click="tab = 'hero'"
                 :class="tab === 'hero' ? 'bg-crimson text-white shadow-sm' : 'bg-ground text-ink hover:bg-surface'"
-                class="rounded-lg px-4 py-2.5 text-sm font-bold transition-colors"
+                class="min-h-[44px] rounded-lg px-4 py-2.5 text-left text-sm font-bold transition-colors sm:text-center"
             >
                 1. Identitas & Banner Hero
             </button>
@@ -21,7 +21,7 @@
                 type="button"
                 @click="tab = 'about'"
                 :class="tab === 'about' ? 'bg-crimson text-white shadow-sm' : 'bg-ground text-ink hover:bg-surface'"
-                class="rounded-lg px-4 py-2.5 text-sm font-bold transition-colors"
+                class="min-h-[44px] rounded-lg px-4 py-2.5 text-left text-sm font-bold transition-colors sm:text-center"
             >
                 2. Profil, Sejarah & Pastor
             </button>
@@ -29,13 +29,13 @@
                 type="button"
                 @click="tab = 'contact'"
                 :class="tab === 'contact' ? 'bg-crimson text-white shadow-sm' : 'bg-ground text-ink hover:bg-surface'"
-                class="rounded-lg px-4 py-2.5 text-sm font-bold transition-colors"
+                class="min-h-[44px] rounded-lg px-4 py-2.5 text-left text-sm font-bold transition-colors sm:text-center"
             >
                 3. Kontak, Peta & Tampilan
             </button>
         </div>
 
-        <a href="{{ route('landing.index') }}" target="_blank" class="rounded-lg border border-gold/60 bg-gold-soft px-4 py-2 text-sm font-bold text-[#6F4F18] hover:bg-gold hover:text-white">
+        <a href="{{ route('landing.index') }}" target="_blank" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gold/60 bg-gold-soft px-4 py-2 text-sm font-bold text-[#6F4F18] hover:bg-gold hover:text-white">
             Pratinjau Halaman Depan &rarr;
         </a>
     </div>

@@ -36,8 +36,8 @@
     </div>
 
     {{-- KK Info Card --}}
-    <div class="rounded-xl border border-line bg-white p-6 shadow-sm">
-        <div class="grid gap-6 md:grid-cols-4">
+    <div class="rounded-xl border border-line bg-white p-4 shadow-sm sm:p-6">
+        <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
             <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-muted">No. Urut & Kepala Keluarga</div>
                 <div class="mt-1 font-display text-2xl font-bold text-crimson">
@@ -75,15 +75,15 @@
 
     {{-- Members Table --}}
     <div class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
+        <div class="flex flex-col gap-3 border-b border-line px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div>
-                <h3 class="font-display text-2xl font-bold text-ink">Anggota Keluarga ({{ $kk->umats->count() }} Jiwa)</h3>
+                <h3 class="font-display text-xl font-bold text-ink sm:text-2xl">Anggota Keluarga ({{ $kk->umats->count() }} Jiwa)</h3>
                 <p class="text-xs text-muted">Kelola anggota keluarga yang terdaftar dalam Kartu Keluarga ini</p>
             </div>
             <button
                 type="button"
                 @click="showAddMember = true"
-                class="rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark"
+                class="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark sm:w-auto"
             >
                 + Tambah Anggota Keluarga
             </button>

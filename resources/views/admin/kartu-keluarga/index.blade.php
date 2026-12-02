@@ -15,33 +15,33 @@
     class="space-y-6"
 >
     {{-- Top Summary & Actions --}}
-    <div class="flex flex-col gap-4 rounded-xl border border-line bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
-        <div class="flex flex-wrap gap-6">
+    <div class="flex flex-col gap-4 rounded-xl border border-line bg-white p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:gap-6">
             <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-muted">Total KK</div>
-                <div class="font-display text-3xl font-bold tabular-nums text-crimson">{{ $summary['total'] }} KK</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">Total KK</div>
+                <div class="font-display text-2xl font-bold tabular-nums text-crimson sm:text-3xl">{{ $summary['total'] }} KK</div>
             </div>
-            <div class="border-l border-line pl-6">
-                <div class="text-xs font-bold uppercase tracking-wider text-muted">KK BIDUK Ada</div>
-                <div class="font-display text-3xl font-bold tabular-nums text-emerald-700">{{ $summary['biduk_ada'] }}</div>
+            <div class="border-l border-line pl-3 sm:pl-6">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">BIDUK Ada</div>
+                <div class="font-display text-2xl font-bold tabular-nums text-emerald-700 sm:text-3xl">{{ $summary['biduk_ada'] }}</div>
             </div>
-            <div class="border-l border-line pl-6">
-                <div class="text-xs font-bold uppercase tracking-wider text-muted">KK Aktif</div>
-                <div class="font-display text-3xl font-bold tabular-nums text-ink">{{ $summary['aktif'] }}</div>
+            <div class="border-l border-line pl-3 sm:pl-6">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-muted sm:text-xs">KK Aktif</div>
+                <div class="font-display text-2xl font-bold tabular-nums text-ink sm:text-3xl">{{ $summary['aktif'] }}</div>
             </div>
         </div>
 
-        <div class="flex flex-wrap gap-2.5">
-            <a href="{{ route('admin.reports.umat.excel') }}" class="rounded-lg border border-emerald-600 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white">
-                Export Excel (.xlsx)
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
+            <a href="{{ route('admin.reports.umat.excel') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-emerald-600 bg-emerald-50 px-3.5 py-2 text-center text-xs font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white sm:px-4 sm:text-sm">
+                Export Excel
             </a>
-            <a href="{{ route('admin.reports.umat.pdf') }}" target="_blank" class="rounded-lg border border-line bg-ground px-4 py-2.5 text-sm font-bold text-ink hover:bg-surface">
+            <a href="{{ route('admin.reports.umat.pdf') }}" target="_blank" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-line bg-ground px-3.5 py-2 text-center text-xs font-bold text-ink hover:bg-surface sm:px-4 sm:text-sm">
                 Cetak PDF
             </a>
             <button
                 type="button"
                 @click="showCreate = true"
-                class="rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark"
+                class="col-span-2 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark sm:col-span-1"
             >
                 + Tambah Kartu Keluarga
             </button>

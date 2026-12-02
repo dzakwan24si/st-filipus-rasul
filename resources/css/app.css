@@ -7,6 +7,7 @@
         scroll-behavior: smooth;
         background-color: #F7F4EE;
         color: #1F1B18;
+        overflow-x: clip;
     }
 
     body {
@@ -15,6 +16,7 @@
         line-height: 1.65;
         color: #1F1B18;
         background-color: #F7F4EE;
+        overflow-x: clip;
     }
 
     h1, h2, h3, .font-display {
@@ -115,6 +117,13 @@
 .js-motion [data-reveal].is-visible {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+    .js-motion [data-reveal="left"],
+    .js-motion [data-reveal="right"] {
+        transform: translate3d(0, 18px, 0);
+    }
 }
 
 /* Nav link animated underline */

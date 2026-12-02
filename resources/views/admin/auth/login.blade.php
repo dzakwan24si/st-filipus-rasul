@@ -59,18 +59,18 @@
         </div>
 
         {{-- Right Login Form --}}
-        <div class="flex flex-col justify-center px-6 py-12 sm:px-12 lg:col-span-6">
+        <div class="flex flex-col justify-center px-4 py-8 sm:px-12 sm:py-12 lg:col-span-6">
             <div class="mx-auto w-full max-w-md">
-                <div class="mb-8 flex items-center gap-3 lg:hidden">
-                    <img src="{{ asset('images/Logo%20Kuasi%20Paroki.png') }}" alt="Logo Paroki" class="h-12 w-12 rounded-full bg-white object-contain p-0.5 ring-1 ring-line">
-                    <img src="{{ asset('images/Logo.png') }}" alt="Logo Lingkungan" class="h-12 w-12 rounded-full object-contain">
-                    <div>
-                        <div class="font-display text-xl font-bold text-ink">St. Filipus Rasul</div>
-                        <div class="text-xs font-semibold text-crimson">Kuasi Paroki Pasir Putih</div>
+                <div class="mb-6 flex items-center gap-2.5 sm:mb-8 sm:gap-3 lg:hidden">
+                    <img src="{{ asset('images/Logo%20Kuasi%20Paroki.png') }}" alt="Logo Paroki" class="h-10 w-10 shrink-0 rounded-full bg-white object-contain p-0.5 ring-1 ring-line sm:h-12 sm:w-12">
+                    <img src="{{ asset('images/Logo.png') }}" alt="Logo Lingkungan" class="h-10 w-10 shrink-0 rounded-full object-contain sm:h-12 sm:w-12">
+                    <div class="min-w-0">
+                        <div class="truncate font-display text-lg font-bold text-ink sm:text-xl">St. Filipus Rasul</div>
+                        <div class="truncate text-xs font-semibold text-crimson">Kuasi Paroki Pasir Putih</div>
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-line bg-white p-8 shadow-sm sm:p-10">
+                <div class="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-10">
                     <h2 class="font-display text-3xl font-bold text-ink">Masuk Pengurus</h2>
                     <p class="mt-2 text-sm text-muted">
                         Silakan masuk menggunakan akun pengurus lingkungan yang sudah terdaftar.

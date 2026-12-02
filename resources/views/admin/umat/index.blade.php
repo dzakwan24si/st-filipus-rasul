@@ -21,18 +21,18 @@
     @keydown.escape.window="showCreate = false; editItem = null"
     class="space-y-6"
 >
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white p-5 shadow-sm">
+    <div class="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
         <div class="text-sm text-muted">
             Menampilkan <strong class="text-ink">{{ $umats->total() }}</strong> data umat sesuai filter.
         </div>
-        <div class="flex flex-wrap gap-2.5">
-            <a href="{{ route('admin.reports.umat.excel') }}" class="rounded-lg border border-emerald-600 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white">
-                Export Excel (.xlsx)
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
+            <a href="{{ route('admin.reports.umat.excel') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-emerald-600 bg-emerald-50 px-3.5 py-2 text-center text-xs font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white sm:px-4 sm:text-sm">
+                Export Excel
             </a>
-            <a href="{{ route('admin.reports.umat.pdf') }}" target="_blank" class="rounded-lg border border-line bg-ground px-4 py-2.5 text-sm font-bold text-ink hover:bg-surface">
+            <a href="{{ route('admin.reports.umat.pdf') }}" target="_blank" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-line bg-ground px-3.5 py-2 text-center text-xs font-bold text-ink hover:bg-surface sm:px-4 sm:text-sm">
                 Cetak PDF
             </a>
-            <button type="button" @click="showCreate = true" class="rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark">
+            <button type="button" @click="showCreate = true" class="col-span-2 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-crimson px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark sm:col-span-1">
                 + Tambah Umat
             </button>
         </div>

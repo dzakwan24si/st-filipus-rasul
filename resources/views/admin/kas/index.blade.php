@@ -26,26 +26,26 @@
     class="space-y-6"
 >
     {{-- 3 Big Financial Summary Cards --}}
-    <div class="grid gap-5 md:grid-cols-3">
-        <div class="rounded-xl border border-emerald-200 bg-white p-6 shadow-sm">
+    <div class="grid gap-4 md:grid-cols-3 md:gap-5">
+        <div class="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-6">
             <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Total Uang Masuk</div>
-            <div class="mt-2 font-display text-4xl font-bold tabular-nums text-emerald-800">
+            <div class="mt-2 font-display text-2xl font-bold tabular-nums text-emerald-800 sm:text-3xl lg:text-4xl">
                 Rp {{ number_format($summary['totalMasuk'], 0, ',', '.') }}
             </div>
             <p class="mt-1 text-xs text-muted">Akumulasi pemasukan sesuai filter aktif</p>
         </div>
 
-        <div class="rounded-xl border border-rose-200 bg-white p-6 shadow-sm">
+        <div class="rounded-xl border border-rose-200 bg-white p-5 shadow-sm sm:p-6">
             <div class="text-xs font-bold uppercase tracking-wider text-crimson">Total Uang Keluar</div>
-            <div class="mt-2 font-display text-4xl font-bold tabular-nums text-crimson">
+            <div class="mt-2 font-display text-2xl font-bold tabular-nums text-crimson sm:text-3xl lg:text-4xl">
                 Rp {{ number_format($summary['totalKeluar'], 0, ',', '.') }}
             </div>
             <p class="mt-1 text-xs text-muted">Akumulasi pengeluaran sesuai filter aktif</p>
         </div>
 
-        <div class="rounded-xl border border-gold/50 bg-[#251715] p-6 text-white shadow-sm">
+        <div class="rounded-xl border border-gold/50 bg-[#251715] p-5 text-white shadow-sm sm:p-6">
             <div class="text-xs font-bold uppercase tracking-wider text-gold-light">Saldo Kas Akhir</div>
-            <div class="mt-2 font-display text-4xl font-bold tabular-nums text-white">
+            <div class="mt-2 font-display text-2xl font-bold tabular-nums text-white sm:text-3xl lg:text-4xl">
                 Rp {{ number_format($summary['saldo'], 0, ',', '.') }}
             </div>
             <p class="mt-1 text-xs text-[#D7CEC0]">Selisih Uang Masuk − Uang Keluar</p>
@@ -53,34 +53,34 @@
     </div>
 
     {{-- Action Bar & Filter Tabs --}}
-    <div class="flex flex-col gap-4 rounded-xl border border-line bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
-        <div class="flex flex-wrap gap-2">
+    <div class="flex flex-col gap-4 rounded-xl border border-line bg-white p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
             @php
                 $baseParams = array_filter(['kategori' => $filters['kategori'], 'from' => $filters['from'], 'to' => $filters['to'], 'search' => $filters['search']]);
             @endphp
-            <a href="{{ route('admin.kas.index', $baseParams) }}" class="rounded-lg px-4 py-2 text-sm font-bold {{ $filters['jenis'] === '' ? 'bg-ink text-white' : 'bg-ground text-ink hover:bg-surface' }}">
-                Semua Transaksi
+            <a href="{{ route('admin.kas.index', $baseParams) }}" class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-2.5 py-2 text-center text-xs font-bold sm:px-4 sm:text-sm {{ $filters['jenis'] === '' ? 'bg-ink text-white' : 'bg-ground text-ink hover:bg-surface' }}">
+                Semua
             </a>
-            <a href="{{ route('admin.kas.index', array_merge($baseParams, ['jenis' => 'masuk'])) }}" class="rounded-lg px-4 py-2 text-sm font-bold {{ $filters['jenis'] === 'masuk' ? 'bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100' }}">
+            <a href="{{ route('admin.kas.index', array_merge($baseParams, ['jenis' => 'masuk'])) }}" class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-2.5 py-2 text-center text-xs font-bold sm:px-4 sm:text-sm {{ $filters['jenis'] === 'masuk' ? 'bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100' }}">
                 Uang Masuk
             </a>
-            <a href="{{ route('admin.kas.index', array_merge($baseParams, ['jenis' => 'keluar'])) }}" class="rounded-lg px-4 py-2 text-sm font-bold {{ $filters['jenis'] === 'keluar' ? 'bg-crimson text-white' : 'bg-rose-50 text-crimson hover:bg-rose-100' }}">
+            <a href="{{ route('admin.kas.index', array_merge($baseParams, ['jenis' => 'keluar'])) }}" class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-2.5 py-2 text-center text-xs font-bold sm:px-4 sm:text-sm {{ $filters['jenis'] === 'keluar' ? 'bg-crimson text-white' : 'bg-rose-50 text-crimson hover:bg-rose-100' }}">
                 Uang Keluar
             </a>
         </div>
 
-        <div class="flex flex-wrap gap-2.5">
-            <a href="{{ route('admin.reports.kas.excel', array_filter(['from' => $filters['from'], 'to' => $filters['to']])) }}" class="rounded-lg border border-emerald-600 bg-emerald-50 px-3.5 py-2.5 text-sm font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white">
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
+            <a href="{{ route('admin.reports.kas.excel', array_filter(['from' => $filters['from'], 'to' => $filters['to']])) }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-emerald-600 bg-emerald-50 px-3 py-2 text-center text-xs font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white sm:px-3.5 sm:text-sm">
                 Export Excel
             </a>
-            <a href="{{ route('admin.reports.kas.pdf', array_filter(['from' => $filters['from'], 'to' => $filters['to']])) }}" target="_blank" class="rounded-lg border border-line bg-ground px-3.5 py-2.5 text-sm font-bold text-ink hover:bg-surface">
-                Cetak Laporan PDF
+            <a href="{{ route('admin.reports.kas.pdf', array_filter(['from' => $filters['from'], 'to' => $filters['to']])) }}" target="_blank" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-line bg-ground px-3 py-2 text-center text-xs font-bold text-ink hover:bg-surface sm:px-3.5 sm:text-sm">
+                Laporan PDF
             </a>
-            <button type="button" @click="openCreate('masuk')" class="rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800">
-                + Catat Uang Masuk
+            <button type="button" @click="openCreate('masuk')" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 sm:px-4 sm:text-sm">
+                + Uang Masuk
             </button>
-            <button type="button" @click="openCreate('keluar')" class="rounded-lg bg-crimson px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-crimson-dark">
-                + Catat Uang Keluar
+            <button type="button" @click="openCreate('keluar')" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-crimson px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-crimson-dark sm:px-4 sm:text-sm">
+                + Uang Keluar
             </button>
         </div>
     </div>
