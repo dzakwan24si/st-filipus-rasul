@@ -2,8 +2,8 @@
 
 @section('content')
 @php
-    $heroImage = \App\Support\MediaStorage::url($settings['hero_image'] ?? 'cms/gereja-tampak-depan.png');
-    $aboutImage = \App\Support\MediaStorage::url($settings['about_image'] ?? 'cms/gereja-tampak-samping.png');
+    $heroImage = \App\Support\MediaStorage::url($settings['hero_image'] ?? 'cms/gereja-tampak-depan.webp');
+    $aboutImage = \App\Support\MediaStorage::url($settings['about_image'] ?? 'cms/gereja-tampak-samping.webp');
     $pastorImage = \App\Support\MediaStorage::url($settings['pastor_image'] ?? 'cms/pastor-otto-hasugian.jpg');
     $showStats = ($settings['show_public_stats'] ?? '1') === '1';
 

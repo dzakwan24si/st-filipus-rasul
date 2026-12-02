@@ -13,7 +13,7 @@
     {{-- 1. Photo-backed Welcome Banner --}}
     <div class="relative overflow-hidden rounded-2xl border border-crimson-dark bg-[#251715] text-white shadow-md">
         <img
-            src="{{ \App\Support\MediaStorage::url('cms/gereja-tampak-samping.png') }}"
+            src="{{ \App\Support\MediaStorage::url('cms/gereja-tampak-samping.webp') }}"
             alt="Gereja Katolik Pasir Putih"
             class="hero-ken-burns absolute inset-0 h-full w-full object-cover opacity-30"
         >

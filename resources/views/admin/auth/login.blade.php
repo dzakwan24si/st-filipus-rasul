@@ -16,7 +16,7 @@
         {{-- Left Visual Showcase --}}
         <div class="relative hidden overflow-hidden bg-[#251715] text-white lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
             <img
-                src="{{ \App\Support\MediaStorage::url('cms/gereja-tampak-depan.png') }}"
+                src="{{ \App\Support\MediaStorage::url('cms/gereja-tampak-depan.webp') }}"
                 alt="Gereja Katolik Kristus Raja Semesta Alam Pasir Putih"
                 class="absolute inset-0 h-full w-full object-cover opacity-40"
             >

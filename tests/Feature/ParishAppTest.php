@@ -463,8 +463,8 @@ class ParishAppTest extends TestCase
 
     public function test_database_media_storage_base64_and_static_public_url_resolution(): void
     {
-        $staticUrl = MediaStorage::url('cms/gereja-tampak-depan.png');
-        $this->assertStringContainsString('/images/cms/gereja-tampak-depan.png', (string) $staticUrl);
+        $staticUrl = MediaStorage::url('cms/gereja-tampak-depan.webp');
+        $this->assertStringContainsString('/images/cms/gereja-tampak-depan.webp', (string) $staticUrl);
 
         config(['filesystems.media_storage' => 'database']);
 

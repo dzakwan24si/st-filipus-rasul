@@ -30,6 +30,12 @@ class MediaStorage
             return asset('images/' . $trimmed);
         }
 
+        // Fallback to optimized WebP version if legacy .png/.jpg path is stored
+        $webpRelative = preg_replace('/\.(png|jpe?g)$/i', '.webp', $trimmed);
+        if ($webpRelative && file_exists(public_path('images/' . $webpRelative))) {
+            return asset('images/' . $webpRelative);
+        }
+
         if (file_exists(public_path($trimmed))) {
             return asset($trimmed);
         }

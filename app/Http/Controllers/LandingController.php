@@ -26,12 +26,21 @@ class LandingController extends Controller
             ->orderByDesc('id')
             ->get();
 
+        $umatStats = Umat::query()
+            ->selectRaw("
+                COUNT(*) as total_umat,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'dewasa' THEN 1 ELSE 0 END), 0) as dewasa,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'anak' THEN 1 ELSE 0 END), 0) as anak,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'lansia' THEN 1 ELSE 0 END), 0) as lansia
+            ")
+            ->first();
+
         $stats = [
             'total_kk' => KartuKeluarga::count(),
-            'total_umat' => Umat::count(),
-            'dewasa' => Umat::where('kategori_usia', 'dewasa')->count(),
-            'anak' => Umat::where('kategori_usia', 'anak')->count(),
-            'lansia' => Umat::where('kategori_usia', 'lansia')->count(),
+            'total_umat' => (int) ($umatStats->total_umat ?? 0),
+            'dewasa' => (int) ($umatStats->dewasa ?? 0),
+            'anak' => (int) ($umatStats->anak ?? 0),
+            'lansia' => (int) ($umatStats->lansia ?? 0),
         ];
 
         return view('landing.index', [

@@ -15,29 +15,65 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $totalKk = KartuKeluarga::count();
-        $bidukAda = KartuKeluarga::where('status_kk_biduk', 'ada')->count();
+        $kkAgg = KartuKeluarga::query()
+            ->selectRaw("
+                COUNT(*) as total_kk,
+                COALESCE(SUM(CASE WHEN status_kk_biduk = 'ada' THEN 1 ELSE 0 END), 0) as biduk_ada
+            ")
+            ->first();
+        $totalKk = (int) ($kkAgg->total_kk ?? 0);
+        $bidukAda = (int) ($kkAgg->biduk_ada ?? 0);
         $bidukPersen = $totalKk > 0 ? round(($bidukAda / $totalKk) * 100) : 0;
 
-        $totalUmat = Umat::count();
-        $dewasaL = Umat::where('kategori_usia', 'dewasa')->where('jenis_kelamin', 'L')->count();
-        $dewasaP = Umat::where('kategori_usia', 'dewasa')->where('jenis_kelamin', 'P')->count();
-        $anakL = Umat::where('kategori_usia', 'anak')->where('jenis_kelamin', 'L')->count();
-        $anakP = Umat::where('kategori_usia', 'anak')->where('jenis_kelamin', 'P')->count();
-        $lansiaL = Umat::where('kategori_usia', 'lansia')->where('jenis_kelamin', 'L')->count();
-        $lansiaP = Umat::where('kategori_usia', 'lansia')->where('jenis_kelamin', 'P')->count();
+        $umatAgg = Umat::query()
+            ->selectRaw("
+                COUNT(*) as total_umat,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'dewasa' AND jenis_kelamin = 'L' THEN 1 ELSE 0 END), 0) as dewasa_l,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'dewasa' AND jenis_kelamin = 'P' THEN 1 ELSE 0 END), 0) as dewasa_p,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'anak' AND jenis_kelamin = 'L' THEN 1 ELSE 0 END), 0) as anak_l,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'anak' AND jenis_kelamin = 'P' THEN 1 ELSE 0 END), 0) as anak_p,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'lansia' AND jenis_kelamin = 'L' THEN 1 ELSE 0 END), 0) as lansia_l,
+                COALESCE(SUM(CASE WHEN kategori_usia = 'lansia' AND jenis_kelamin = 'P' THEN 1 ELSE 0 END), 0) as lansia_p,
+                COALESCE(SUM(CASE WHEN status_baptis = 'katolik' THEN 1 ELSE 0 END), 0) as sudah_baptis,
+                COALESCE(SUM(CASE WHEN status_baptis = 'belum_baptis' THEN 1 ELSE 0 END), 0) as belum_baptis,
+                COALESCE(SUM(CASE WHEN status_baptis = 'non_katolik' THEN 1 ELSE 0 END), 0) as non_katolik,
+                COALESCE(SUM(CASE WHEN sudah_krisma = 1 THEN 1 ELSE 0 END), 0) as sudah_krisma,
+                COALESCE(SUM(CASE WHEN is_domisili_luar_kota = 1 AND jenis_kelamin = 'L' THEN 1 ELSE 0 END), 0) as luar_kota_l,
+                COALESCE(SUM(CASE WHEN is_domisili_luar_kota = 1 AND jenis_kelamin = 'P' THEN 1 ELSE 0 END), 0) as luar_kota_p
+            ")
+            ->first();
 
-        $sudahBaptis = Umat::where('status_baptis', 'katolik')->count();
-        $belumBaptis = Umat::where('status_baptis', 'belum_baptis')->count();
-        $nonKatolik = Umat::where('status_baptis', 'non_katolik')->count();
-        $sudahKrisma = Umat::where('sudah_krisma', true)->count();
+        $totalUmat = (int) ($umatAgg->total_umat ?? 0);
+        $dewasaL = (int) ($umatAgg->dewasa_l ?? 0);
+        $dewasaP = (int) ($umatAgg->dewasa_p ?? 0);
+        $anakL = (int) ($umatAgg->anak_l ?? 0);
+        $anakP = (int) ($umatAgg->anak_p ?? 0);
+        $lansiaL = (int) ($umatAgg->lansia_l ?? 0);
+        $lansiaP = (int) ($umatAgg->lansia_p ?? 0);
+        $sudahBaptis = (int) ($umatAgg->sudah_baptis ?? 0);
+        $belumBaptis = (int) ($umatAgg->belum_baptis ?? 0);
+        $nonKatolik = (int) ($umatAgg->non_katolik ?? 0);
+        $sudahKrisma = (int) ($umatAgg->sudah_krisma ?? 0);
+        $luarKotaL = (int) ($umatAgg->luar_kota_l ?? 0);
+        $luarKotaP = (int) ($umatAgg->luar_kota_p ?? 0);
 
-        $luarKotaL = Umat::where('is_domisili_luar_kota', true)->where('jenis_kelamin', 'L')->count();
-        $luarKotaP = Umat::where('is_domisili_luar_kota', true)->where('jenis_kelamin', 'P')->count();
-
-        $totalMasuk = (int) KasTransaction::where('jenis', 'masuk')->sum('nominal');
-        $totalKeluar = (int) KasTransaction::where('jenis', 'keluar')->sum('nominal');
+        $kasTotals = KasTransaction::query()
+            ->selectRaw("
+                COALESCE(SUM(CASE WHEN jenis = 'masuk' THEN nominal ELSE 0 END), 0) as total_masuk,
+                COALESCE(SUM(CASE WHEN jenis = 'keluar' THEN nominal ELSE 0 END), 0) as total_keluar
+            ")
+            ->first();
+        $totalMasuk = (int) ($kasTotals->total_masuk ?? 0);
+        $totalKeluar = (int) ($kasTotals->total_keluar ?? 0);
         $saldoKas = $totalMasuk - $totalKeluar;
+
+        $startMonth = Carbon::now('Asia/Jakarta')->subMonths(5)->startOfMonth();
+        $monthlyRows = KasTransaction::query()
+            ->selectRaw('YEAR(tanggal) as yr, MONTH(tanggal) as mo, jenis, COALESCE(SUM(nominal), 0) as total')
+            ->whereDate('tanggal', '>=', $startMonth->toDateString())
+            ->groupByRaw('YEAR(tanggal), MONTH(tanggal), jenis')
+            ->get()
+            ->keyBy(fn ($r) => sprintf('%04d-%02d-%s', $r->yr, $r->mo, $r->jenis));
 
         $kasLabels = [];
         $kasMasukSeries = [];
@@ -45,15 +81,10 @@ class DashboardController extends Controller
 
         for ($i = 5; $i >= 0; $i--) {
             $m = Carbon::now('Asia/Jakarta')->subMonths($i);
+            $ym = $m->format('Y-m');
             $kasLabels[] = $m->translatedFormat('M Y');
-            $kasMasukSeries[] = (int) KasTransaction::where('jenis', 'masuk')
-                ->whereYear('tanggal', $m->year)
-                ->whereMonth('tanggal', $m->month)
-                ->sum('nominal');
-            $kasKeluarSeries[] = (int) KasTransaction::where('jenis', 'keluar')
-                ->whereYear('tanggal', $m->year)
-                ->whereMonth('tanggal', $m->month)
-                ->sum('nominal');
+            $kasMasukSeries[] = (int) ($monthlyRows[$ym . '-masuk']->total ?? 0);
+            $kasKeluarSeries[] = (int) ($monthlyRows[$ym . '-keluar']->total ?? 0);
         }
 
         $latestKas = KasTransaction::query()
