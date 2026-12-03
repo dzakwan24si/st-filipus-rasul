@@ -89,7 +89,7 @@
                     <label class="block text-sm font-bold text-ink">Foto Utama Banner Gereja</label>
                     <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center">
                         @if(!empty($settings['hero_image']))
-                            <img src="{{ \App\Support\MediaStorage::url($settings['hero_image']) }}" alt="Foto Hero Saat Ini" class="h-28 w-48 rounded-lg border border-line object-cover">
+                            <img src="{{ \App\Support\MediaStorage::settingUrl($settings, 'hero_image') }}" alt="Foto Hero Saat Ini" class="h-28 w-48 rounded-lg border border-line object-cover">
                         @endif
                         <div class="flex-1">
                             <input type="file" name="hero_image" accept="image/*" class="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm">
@@ -125,7 +125,7 @@
                 <div class="rounded-xl border border-line bg-ground/40 p-4">
                     <label class="block text-sm font-bold text-ink">Foto Profil / Gedung Gereja</label>
                     @if(!empty($settings['about_image']))
-                        <img src="{{ \App\Support\MediaStorage::url($settings['about_image']) }}" alt="Foto Profil" class="mt-2 h-28 w-full rounded-lg border border-line object-cover">
+                        <img src="{{ \App\Support\MediaStorage::settingUrl($settings, 'about_image') }}" alt="Foto Profil" class="mt-2 h-28 w-full rounded-lg border border-line object-cover">
                     @endif
                     <input type="file" name="about_image" accept="image/*" class="mt-3 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm">
                 </div>
@@ -133,7 +133,7 @@
                 <div class="rounded-xl border border-line bg-ground/40 p-4">
                     <label class="block text-sm font-bold text-ink">Foto Pastor Kepala Paroki</label>
                     @if(!empty($settings['pastor_image']))
-                        <img src="{{ \App\Support\MediaStorage::url($settings['pastor_image']) }}" alt="Foto Pastor" class="mt-2 h-28 w-24 rounded-lg border border-line object-cover object-top">
+                        <img src="{{ \App\Support\MediaStorage::settingUrl($settings, 'pastor_image') }}" alt="Foto Pastor" class="mt-2 h-28 w-24 rounded-lg border border-line object-cover object-top">
                     @endif
                     <input type="file" name="pastor_image" accept="image/*" class="mt-3 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm">
                 </div>

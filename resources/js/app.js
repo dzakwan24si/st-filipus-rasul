@@ -154,4 +154,57 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
     }
+
+    // 5. Client-side image compression before upload (keeps uploads fast & lightweight on serverless)
+    document.addEventListener('change', (e) => {
+        const input = e.target;
+        if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.accept?.includes('image')) {
+            return;
+        }
+        const file = input.files?.[0];
+        if (!file || !file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.size <= 250 * 1024) {
+            return;
+        }
+
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+        img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
+            const maxDim = 1400;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob(
+                (blob) => {
+                    if (!blob || blob.size >= file.size) return;
+                    const baseName = file.name.replace(/\.[^.]+$/, '');
+                    const compressed = new File([blob], `${baseName}.jpg`, {
+                        type: 'image/jpeg',
+                        lastModified: Date.now(),
+                    });
+                    const dt = new DataTransfer();
+                    dt.items.add(compressed);
+                    input.files = dt.files;
+                },
+                'image/jpeg',
+                0.82
+            );
+        };
+        img.onerror = () => URL.revokeObjectURL(objectUrl);
+        img.src = objectUrl;
+    });
 });

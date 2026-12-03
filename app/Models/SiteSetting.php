@@ -35,7 +35,10 @@ class SiteSetting extends Model
     public static function allCached(): array
     {
         return Cache::rememberForever('site_settings_all', function () {
-            return static::query()->pluck('value', 'key')->toArray();
+            return static::query()
+                ->selectRaw("`key`, CASE WHEN `value` LIKE 'data:image/%' THEN CONCAT('__db__:', COALESCE(UNIX_TIMESTAMP(updated_at), 1)) ELSE `value` END AS `val`")
+                ->pluck('val', 'key')
+                ->toArray();
         });
     }
 

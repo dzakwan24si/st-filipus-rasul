@@ -141,7 +141,7 @@
                             </td>
                             <td class="px-4 py-3 text-center">
                                 @if($tx->bukti_transaksi)
-                                    <button type="button" @click="previewNota = @js(\App\Support\MediaStorage::url($tx->bukti_transaksi))" class="rounded border border-line bg-ground px-2 py-1 text-xs font-bold text-crimson hover:bg-surface">
+                                    <button type="button" @click="previewNota = @js(\App\Support\MediaStorage::kasBuktiUrl($tx))" class="rounded border border-line bg-ground px-2 py-1 text-xs font-bold text-crimson hover:bg-surface">
                                         Lihat Nota
                                     </button>
                                 @else

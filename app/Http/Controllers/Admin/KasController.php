@@ -33,6 +33,7 @@ class KasController extends Controller
         $saldo = $totalMasuk - $totalKeluar;
 
         $transactions = (clone $baseQuery)
+            ->selectRaw("id, tanggal, jenis, kategori, nominal, keterangan, dicatat_oleh, created_at, updated_at, CASE WHEN bukti_transaksi LIKE 'data:image/%' THEN '__db__' ELSE bukti_transaksi END AS bukti_transaksi")
             ->when(in_array($jenis, ['masuk', 'keluar'], true), fn ($q) => $q->where('jenis', $jenis))
             ->orderByDesc('tanggal')
             ->orderByDesc('id')

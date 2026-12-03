@@ -494,7 +494,9 @@ class ParishAppTest extends TestCase
         $galeri = GalleryItem::where('title', 'Galeri Base64 Uji')->firstOrFail();
         $this->assertStringStartsWith('data:image/', $galeri->image);
 
-        $this->get('/')->assertOk()->assertSee('data:image/');
+        $this->get('/')->assertOk()->assertSee('/media/galeri/' . $galeri->id);
+        $this->get('/media/galeri/' . $galeri->id)->assertOk();
         $this->get('/admin/kas')->assertOk()->assertSee('Lihat Nota');
+        $this->get('/admin/kas/' . $tx->id . '/bukti')->assertOk();
     }
 }

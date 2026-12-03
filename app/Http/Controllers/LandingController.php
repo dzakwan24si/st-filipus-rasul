@@ -21,6 +21,7 @@ class LandingController extends Controller
             ->get();
 
         $galleryItems = GalleryItem::query()
+            ->selectRaw("id, title, caption, category, taken_date, sort_order, is_active, updated_at, CASE WHEN image LIKE 'data:image/%' THEN '__db__' ELSE image END AS image")
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderByDesc('id')

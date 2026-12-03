@@ -31,7 +31,7 @@
         @foreach($items as $g)
             <div class="flex flex-col justify-between overflow-hidden rounded-xl border border-line bg-white shadow-sm">
                 <div>
-                    <img src="{{ \App\Support\MediaStorage::url($g->image) }}" alt="{{ $g->title }}" class="h-48 w-full object-cover">
+                    <img src="{{ \App\Support\MediaStorage::galleryUrl($g) }}" alt="{{ $g->title }}" loading="lazy" class="h-48 w-full object-cover">
                     <div class="p-4">
                         <div class="flex items-center justify-between text-xs font-bold">
                             <span class="text-crimson">{{ $g->category }}</span>

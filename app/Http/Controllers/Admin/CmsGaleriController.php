@@ -11,7 +11,11 @@ class CmsGaleriController extends Controller
 {
     public function index()
     {
-        $items = GalleryItem::orderBy('sort_order')->orderByDesc('id')->get();
+        $items = GalleryItem::query()
+            ->selectRaw("id, title, caption, category, taken_date, sort_order, is_active, updated_at, CASE WHEN image LIKE 'data:image/%' THEN '__db__' ELSE image END AS image")
+            ->orderBy('sort_order')
+            ->orderByDesc('id')
+            ->get();
 
         return view('admin.cms.galeri', [
             'items' => $items,

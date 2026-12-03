@@ -14,10 +14,13 @@ use App\Http\Controllers\Admin\UmatPindahAgamaController;
 use App\Http\Controllers\Admin\UmatPindahController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
+Route::get('/media/galeri/{id}', [MediaController::class, 'gallery'])->whereNumber('id')->name('media.galeri');
+Route::get('/media/setting/{key}', [MediaController::class, 'setting'])->name('media.setting');
 
 // Admin Auth
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
@@ -68,6 +71,7 @@ Route::middleware(['auth', 'perm'])->prefix('admin')->name('admin.')->group(func
     // Keuangan (Kas)
     Route::middleware('perm:kas')->group(function (): void {
         Route::get('/kas', [KasController::class, 'index'])->name('kas.index');
+        Route::get('/kas/{kasTransaction}/bukti', [MediaController::class, 'kasBukti'])->name('kas.bukti');
         Route::post('/kas', [KasController::class, 'store'])->name('kas.store');
         Route::put('/kas/{kasTransaction}', [KasController::class, 'update'])->name('kas.update');
         Route::delete('/kas/{kasTransaction}', [KasController::class, 'destroy'])->name('kas.destroy');
