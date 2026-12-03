@@ -37,9 +37,9 @@
                             <span class="text-crimson">{{ $g->category }}</span>
                             <span class="{{ $g->is_active ? 'text-emerald-700' : 'text-muted' }}">{{ $g->is_active ? 'Tayang' : 'Disembunyikan' }}</span>
                         </div>
-                        <h3 class="mt-1 font-display text-xl font-bold text-ink">{{ $g->title }}</h3>
+                        <h3 class="mt-1 line-clamp-2 font-display text-xl font-bold text-ink">{{ $g->title }}</h3>
                         @if($g->caption)
-                            <p class="mt-1 text-xs text-muted">{{ $g->caption }}</p>
+                            <p class="mt-1 line-clamp-3 text-xs text-muted">{{ $g->caption }}</p>
                         @endif
                     </div>
                 </div>

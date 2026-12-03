@@ -335,7 +335,7 @@
                 @endif
             </div>
 
-            <div class="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            <div class="mt-7 grid items-start gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                 @foreach($galleryItems as $photo)
                     <button
                         type="button"
@@ -346,9 +346,9 @@
                         data-reveal="zoom"
                         data-reveal-delay="{{ ($loop->index % 3) * 100 }}"
                         @click="openPhoto(@js(\App\Support\MediaStorage::galleryUrl($photo)))"
-                        class="group overflow-hidden rounded-xl border border-line bg-white text-left shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-crimson/40 hover:shadow-lg"
+                        class="group flex h-full w-full flex-col items-stretch justify-start overflow-hidden rounded-xl border border-line bg-white text-left shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-crimson/40 hover:shadow-lg"
                     >
-                        <div class="relative aspect-[16/10] overflow-hidden bg-stone-200">
+                        <div class="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-stone-200">
                             <img
                                 src="{{ \App\Support\MediaStorage::galleryUrl($photo) }}"
                                 alt="{{ $photo->title }}"
@@ -359,16 +359,19 @@
                             >
                             <div class="pointer-events-none absolute inset-0 flex items-end justify-end bg-black/0 p-3 transition-colors duration-300 group-hover:bg-black/20">
                                 <span class="translate-y-2 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-bold text-crimson opacity-0 shadow-sm transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-                                    Perbesar Foto
+                                    Perbesar & Baca
                                 </span>
                             </div>
                         </div>
-                        <div class="p-4">
+                        <div class="flex w-full flex-1 flex-col p-4">
                             <div class="text-xs font-bold text-crimson">{{ $photo->category }}</div>
-                            <div class="mt-1 font-display text-xl font-bold text-ink transition-colors group-hover:text-crimson">{{ $photo->title }}</div>
+                            <div class="mt-1 line-clamp-2 font-display text-xl font-bold leading-snug text-ink transition-colors group-hover:text-crimson">{{ $photo->title }}</div>
                             @if($photo->caption)
-                                <p class="mt-1 text-xs leading-relaxed text-muted">{{ $photo->caption }}</p>
+                                <p class="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted">{{ $photo->caption }}</p>
                             @endif
+                            <div class="mt-auto pt-3 text-xs font-bold text-crimson">
+                                Lihat Detail &rarr;
+                            </div>
                         </div>
                     </button>
                 @endforeach
@@ -432,7 +435,7 @@
 
                     <div class="mt-3 px-1">
                         <h3 class="font-display text-2xl font-bold text-ink" x-text="filteredPhotos[activeIndex].title"></h3>
-                        <p class="mt-1 text-sm text-muted" x-text="filteredPhotos[activeIndex].caption"></p>
+                        <p class="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-muted" x-text="filteredPhotos[activeIndex].caption"></p>
                     </div>
                 </div>
             </template>

@@ -6,6 +6,7 @@ use App\Models\GalleryItem;
 use App\Models\KartuKeluarga;
 use App\Models\KasTransaction;
 use App\Models\MassSchedule;
+use App\Models\ProgramKerja;
 use App\Models\Umat;
 use App\Models\UmatMeninggal;
 use App\Models\UmatPindah;
@@ -67,6 +68,7 @@ class ParishAppTest extends TestCase
 
         $paths = [
             '/admin',
+            '/admin/program-kerja',
             '/admin/kartu-keluarga',
             '/admin/kartu-keluarga/' . $kk->id,
             '/admin/umat',
@@ -498,5 +500,47 @@ class ParishAppTest extends TestCase
         $this->get('/media/galeri/' . $galeri->id)->assertOk();
         $this->get('/admin/kas')->assertOk()->assertSee('Lihat Nota');
         $this->get('/admin/kas/' . $tx->id . '/bukti')->assertOk();
+    }
+
+    public function test_program_kerja_crud_all_roles_and_reports(): void
+    {
+        $bendahara = User::where('role', User::ROLE_BENDAHARA)->firstOrFail();
+        $this->actingAs($bendahara);
+
+        $this->get('/admin/program-kerja')->assertOk()->assertSee('Doa Rosario Keliling');
+
+        $this->post('/admin/program-kerja', [
+            'tahun' => 2026,
+            'bidang' => 'Liturgi & Peribadatan',
+            'nama_program' => 'Latihan Koor Natal Lingkungan',
+            'jadwal_pelaksanaan' => 'Desember 2026',
+            'penanggung_jawab' => 'Seksi Liturgi',
+            'sasaran_lokasi' => 'Gereja Pasir Putih',
+            'estimasi_anggaran' => 450000,
+            'status' => 'direncanakan',
+            'keterangan' => 'Persiapan koor malam Natal.',
+        ])->assertRedirect();
+
+        $program = ProgramKerja::where('nama_program', 'Latihan Koor Natal Lingkungan')->firstOrFail();
+
+        $this->put('/admin/program-kerja/' . $program->id, [
+            'tahun' => 2026,
+            'bidang' => 'Liturgi & Peribadatan',
+            'nama_program' => 'Latihan Koor Natal Updated',
+            'status' => 'berjalan',
+            'estimasi_anggaran' => 500000,
+        ])->assertRedirect();
+        $this->assertDatabaseHas('program_kerjas', ['id' => $program->id, 'status' => 'berjalan']);
+
+        $pdf = $this->get('/admin/reports/program-kerja/pdf');
+        $pdf->assertOk();
+        $this->assertStringContainsString('application/pdf', (string) $pdf->headers->get('Content-Type'));
+
+        $excel = $this->get('/admin/reports/program-kerja/excel');
+        $excel->assertOk();
+        $this->assertStringContainsString('spreadsheetml.sheet', (string) $excel->headers->get('Content-Type'));
+
+        $this->delete('/admin/program-kerja/' . $program->id)->assertRedirect();
+        $this->assertDatabaseMissing('program_kerjas', ['id' => $program->id]);
     }
 }

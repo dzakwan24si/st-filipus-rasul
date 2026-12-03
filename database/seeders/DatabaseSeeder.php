@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             UmatSeeder::class,
             CmsSeeder::class,
             KasSeeder::class,
+            ProgramKerjaSeeder::class,
         ]);
     }
 }

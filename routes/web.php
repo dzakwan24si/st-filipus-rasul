@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DomisiliLuarKotaController;
 use App\Http\Controllers\Admin\KartuKeluargaController;
 use App\Http\Controllers\Admin\KasController;
+use App\Http\Controllers\Admin\ProgramKerjaController;
 use App\Http\Controllers\Admin\UmatController;
 use App\Http\Controllers\Admin\UmatMeninggalController;
 use App\Http\Controllers\Admin\UmatPindahAgamaController;
@@ -30,6 +31,14 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.log
 // Protected Admin Panel
 Route::middleware(['auth', 'perm'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Program Kerja (Akses seluruh role pengurus aktif)
+    Route::get('/program-kerja', [ProgramKerjaController::class, 'index'])->name('program-kerja.index');
+    Route::post('/program-kerja', [ProgramKerjaController::class, 'store'])->name('program-kerja.store');
+    Route::put('/program-kerja/{programKerja}', [ProgramKerjaController::class, 'update'])->name('program-kerja.update');
+    Route::delete('/program-kerja/{programKerja}', [ProgramKerjaController::class, 'destroy'])->name('program-kerja.destroy');
+    Route::get('/reports/program-kerja/pdf', [ReportController::class, 'programKerjaPdf'])->name('reports.program-kerja.pdf');
+    Route::get('/reports/program-kerja/excel', [ReportController::class, 'programKerjaExcel'])->name('reports.program-kerja.excel');
 
     // Data Umat & Mutasi
     Route::middleware('perm:umat')->group(function (): void {

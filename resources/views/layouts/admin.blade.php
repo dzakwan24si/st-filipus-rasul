@@ -73,7 +73,7 @@
 
             {{-- Navigation --}}
             <nav aria-label="Menu Pengurus" class="flex-1 space-y-6 overflow-y-auto px-3.5 py-5 text-sm">
-                <div>
+                <div class="space-y-1">
                     <a
                         href="{{ route('admin.dashboard') }}"
                         class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-semibold transition-[background-color,transform] duration-200 hover:translate-x-0.5 {{ request()->routeIs('admin.dashboard') ? 'bg-crimson text-white shadow-sm' : 'text-[#E7DFD3] hover:bg-white/10' }}"
@@ -85,6 +85,13 @@
                             <span class="relative inline-flex h-2 w-2 rounded-full {{ request()->routeIs('admin.dashboard') ? 'bg-gold-light' : 'bg-white/40' }}"></span>
                         </span>
                         <span>Dashboard Utama</span>
+                    </a>
+                    <a
+                        href="{{ route('admin.program-kerja.index') }}"
+                        class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-semibold transition-[background-color,transform] duration-200 hover:translate-x-0.5 {{ request()->routeIs('admin.program-kerja.*') ? 'bg-crimson text-white shadow-sm' : 'text-[#E7DFD3] hover:bg-white/10' }}"
+                    >
+                        <span class="h-2 w-2 rounded-full {{ request()->routeIs('admin.program-kerja.*') ? 'bg-gold-light' : 'bg-white/40' }}"></span>
+                        <span>Program Kerja</span>
                     </a>
                 </div>
 
